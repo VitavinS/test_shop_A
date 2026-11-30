@@ -9,7 +9,7 @@
 :root{
   --primary:#009688;--primary-dark:#00796b;--primary-soft:#e0f2f1;--primary-line:#b2dfdb;
   --accent:#ff6f00;--accent-soft:#fff3e0;--danger:#d32f2f;--danger-soft:#ffebee;
-  --ok:#2e7d32;--ok-soft:#e8f5e9;--info:#0288d1;--warn:#f9a825;
+  --ok:#2e7d32;--ok-soft:#e8f5e9;--info:#0288d1;--info-soft:#e1f5fe;--warn:#f9a825;
   --bg:#f6faf9;--surface:#fff;--surface-2:#f0f7f6;--text:#173230;--muted:#5f7775;
   --line:#d7e7e5;--scrim:rgba(10,32,30,.58);--radius:12px;
   --shadow:0 10px 30px rgba(0,77,64,.08);--shadow-hover:0 16px 40px rgba(0,77,64,.14);
@@ -51,8 +51,9 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdr
 .hero .container{position:relative}
 .hero h1{font-size:clamp(1.7rem,4vw,2.5rem);color:var(--primary-dark);margin-bottom:.6rem}
 .hero p{color:var(--muted);max-width:660px;margin:0 auto}
-.hero-stats{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
+.hero-stats{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
 .pill{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.45rem .9rem;font-size:.85rem;color:var(--primary-dark);font-weight:600;box-shadow:var(--shadow)}
+.pill.verified{background:var(--ok-soft);border-color:#c8e6c9;color:#1b5e20}
 .products{padding:1rem 0 3rem}
 .toolbar{display:flex;gap:.75rem;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap}
 .search-wrap{position:relative;flex:1;min-width:240px}
@@ -84,7 +85,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdr
 .drift{display:flex;align-items:center;gap:.35rem;font-size:.74rem;font-weight:700;padding:.35rem .55rem;border-radius:8px;margin-bottom:.7rem}
 .drift.up{background:var(--danger-soft);color:#b71c1c}
 .drift.down{background:var(--ok-soft);color:#1b5e20}
-.drift.gone{background:var(--surface-2);color:var(--muted)}
+.drift.gone{background:var(--accent-soft);color:#a35200}
 .card-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:.5rem;margin-top:auto}
 .btn{width:100%;padding:.75rem;border:none;border-radius:10px;cursor:pointer;background:linear-gradient(135deg,var(--primary),#26b6a8);color:#fff;font-weight:700;font-size:.95rem;transition:filter .2s,transform .1s;text-align:center;text-decoration:none;display:inline-block;font-family:inherit}
 .btn:hover{filter:brightness(1.06)}
@@ -139,7 +140,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdr
 .connect-hint.bad{color:var(--danger);font-weight:600}
 .sync-group{margin-bottom:1.1rem}
 .sync-group h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
-.sync-group.add h3{color:var(--ok)}.sync-group.del h3{color:var(--muted)}
+.sync-group.add h3{color:var(--ok)}.sync-group.del h3{color:#a35200}
 .sync-group.up h3{color:var(--danger)}.sync-group.down h3{color:var(--ok)}
 .sync-row{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;margin-bottom:.4rem;font-size:.86rem;background:var(--surface)}
 .sync-row em{font-style:normal;color:var(--muted);font-size:.8rem;white-space:nowrap}
@@ -149,6 +150,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdr
 .sync-empty{text-align:center;color:var(--muted);padding:1.5rem .5rem;font-size:.9rem}
 .sync-empty b{display:block;color:var(--ok);font-size:1rem;margin-bottom:.3rem}
 .sync-info{font-size:.82rem;color:var(--muted);background:var(--accent-soft);border:1px dashed #ffcc80;padding:.7rem .8rem;border-radius:10px;margin-bottom:1rem}
+.sync-info.calm{background:var(--info-soft);border-color:#b3e5fc}
 .sync-foot{padding:1rem 1.5rem;border-top:1px solid var(--line);display:flex;gap:.6rem;flex-wrap:wrap}
 .sync-foot .btn{width:auto;flex:1;min-width:170px;padding:.65rem 1rem;font-size:.88rem}
 .modal{display:none;position:fixed;inset:0;background:var(--scrim);z-index:200;justify-content:flex-end}
@@ -222,10 +224,10 @@ footer a{color:#7fe0d6;text-decoration:none}
   <section class="hero">
     <div class="container">
       <h1>Каталог продукции Agenyz</h1>
-      <p>Описание у каждого товара, живой поиск и заказ в WhatsApp. Индикатор в шапке показывает, изменился ли оригинальный каталог.</p>
+      <p>Описание у каждого товара, живой поиск и заказ в WhatsApp. Индикатор в шапке показывает, изменился ли состав оригинального каталога.</p>
       <div class="hero-stats">
         <span class="pill" id="activeCount">Каталог продукции</span>
-        <span class="pill">Доставка по России</span>
+        <span class="pill verified" id="verifiedPill">Цены сверены вручную</span>
         <span class="pill" id="promoPill">Акции под контролем</span>
       </div>
     </div>
@@ -275,7 +277,7 @@ footer a{color:#7fe0d6;text-decoration:none}
 <div class="sync" id="syncModal" onclick="if(event.target===this)closeSync()">
   <div class="sync-panel" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
     <div class="sync-head">
-      <div><h2 id="syncTitle">Сверка с оригиналом</h2><p id="syncSub">agenyz.ru/catalog · автоматическая проверка раз в сутки</p></div>
+      <div><h2 id="syncTitle">Сверка с оригиналом</h2><p id="syncSub">agenyz.ru/catalog · состав каталога проверяется раз в сутки</p></div>
       <button class="close-btn" onclick="closeSync()" aria-label="Закрыть">×</button>
     </div>
     <div class="sync-body" id="syncBody"></div>
@@ -308,7 +310,7 @@ footer a{color:#7fe0d6;text-decoration:none}
 <script>
 const ANALYTICS_CONFIG={
   METRIKA_ID:114262393,
-  REPORT_URL:"",                       // адрес /exec можно вписать здесь или в панели сверки
+  REPORT_URL:"",
   ENDPOINT_KEY:"agenyz_report_url",
   GEO_APIS:["https://ipwho.is/","https://ipapi.co/json/"],
   CONSENT_KEY:"agenyz_analytics_consent",
@@ -317,13 +319,13 @@ const ANALYTICS_CONFIG={
   SYNC_TTL_HOURS:12
 };
 const RUB="\u20BD",WHATSAPP_PHONE="79934627818",IMG="https://front.agenyz.ru/";
+const PRICES_VERIFIED="2026-11-25";
 const EP_RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
 function endpoint(){
   try{const v=localStorage.getItem(ANALYTICS_CONFIG.ENDPOINT_KEY);if(v&&EP_RE.test(v))return v}catch(e){}
   return ANALYTICS_CONFIG.REPORT_URL||"";
 }
 
-/* Каталог сверен с agenyz.ru/catalog 25.11.2026 */
 const RAW=[
 [99,"Промонабор «Сердце и сосуды»","Промонабор","Комплекс для поддержки сердца и сосудов","Акционный набор для поддержки сердечно-сосудистой системы: омега-3, коэнзим Q10, магний и венотонизирующий комплекс в одной схеме.","Сердце и сосуды|Готовая схема|Выгода 400 ₽",14780,15180,"2026-11-30","iz/fa/2-5_2000px.me72yb9.jpg"],
 [100,"Промонабор «Подарок с заботой»","Промонабор","Подарочный набор с заботой о здоровье","Подарочная подборка продуктов для здоровья и хорошего самочувствия — готовый вариант подарка близким, собирать набор самому не нужно.","Готовый подарок|Универсальный набор|Выгода 2 130 ₽",12550,14680,"","c5/54/6b05754d24292.yhesqimwdo76p4oipi6.jpg"],
@@ -510,7 +512,7 @@ const Analytics=(function(){
   };
 })();
 
-/* ===== Сверка с оригиналом ===== */
+/* ===== Сверка состава каталога ===== */
 const Sync=(function(){
   const cfg=ANALYTICS_CONFIG;
   let status=null,state="idle",busy=false;
@@ -566,9 +568,9 @@ const Sync=(function(){
     if(busy)return;
     busy=true;state="loading";paint();
     const btn=document.getElementById("syncRun");btn.disabled=true;btn.textContent="Проверяем оригинал…";
-    document.getElementById("syncBody").innerHTML='<div class="sync-empty">Читаем agenyz.ru/catalog и сравниваем с предыдущим снимком. Это занимает до 20 секунд.</div>';
+    document.getElementById("syncBody").innerHTML='<div class="sync-empty">Читаем agenyz.ru/catalog и сравниваем состав с предыдущим снимком. Это занимает до 20 секунд.</div>';
     Analytics.syncRun();
-    try{const s=await jsonp("check",45000);if(s&&s.ok){apply(s);toast(totalCount(s)>0?("Найдено изменений: "+totalCount(s)):"Расхождений нет")}else throw new Error("bad")}
+    try{const s=await jsonp("check",45000);if(s&&s.ok){apply(s);toast(totalCount(s)>0?("Найдено изменений: "+totalCount(s)):"Состав каталога совпадает")}else throw new Error("bad")}
     catch(e){state="error";paint();renderPanel();toast("Оригинал недоступен для проверки")}
     finally{busy=false;btn.disabled=false;btn.textContent="Проверить сейчас"}
   }
@@ -576,8 +578,8 @@ const Sync=(function(){
     if(!status||!status.changes)return null;
     const n=norm(p.name),c=status.changes;
     const hit=list=>(list||[]).find(x=>{const m=norm(x.name);return m===n||m.indexOf(n)===0||n.indexOf(m)===0});
-    const up=hit(c.up);if(up)return{type:"up",to:up.to,from:up.from};
-    const down=hit(c.down);if(down)return{type:"down",to:down.to,from:down.from};
+    const up=hit(c.up);if(up&&up.to)return{type:"up",to:up.to};
+    const down=hit(c.down);if(down&&down.to)return{type:"down",to:down.to};
     const gone=hit(c.removed);if(gone)return{type:"gone"};
     return null;
   }
@@ -589,7 +591,7 @@ const Sync=(function(){
     return list.map(x=>{
       const local=findLocal(x.name);
       let right="";
-      if(kind==="up"||kind==="down")right='<em><s>'+money(x.from)+'</s> → <b>'+money(x.to)+'</b></em>';
+      if((kind==="up"||kind==="down")&&x.to)right='<em><s>'+money(x.from)+'</s> → <b>'+money(x.to)+'</b></em>';
       else if(x.price)right='<em>'+money(x.price)+'</em>';
       const act=local?'<button onclick="jumpTo('+local.id+')">В каталоге</button>':'<button onclick="askAbout(\''+String(x.name).replace(/'/g,"\\'")+'\')">Уточнить</button>';
       return '<div class="sync-row"><span>'+x.name+'</span>'+right+act+'</div>';
@@ -604,18 +606,22 @@ const Sync=(function(){
         ?'Подключено. Адрес хранится в этом браузере; чтобы индикатор видели все посетители, впишите его в REPORT_URL в коде сайта.'
         :'Вставьте адрес веб-приложения Google Apps Script, заканчивающийся на /exec — сверка заработает сразу.')+'</p></div>';
   }
+  function priceNote(){
+    return '<div class="sync-info calm">Автосверка идёт по <b>составу каталога</b>: новые и снятые позиции. Цены оригинал отдаёт только через JavaScript, поэтому они сверяются вручную — последняя проверка цен '+fmtDate(PRICES_VERIFIED)+'.</div>';
+  }
   function renderPanel(){
     const body=document.getElementById("syncBody"),sub=document.getElementById("syncSub");
     const promos=activeProducts.filter(p=>p.promoUntil).sort((a,b)=>a.promoUntil.localeCompare(b.promoUntil));
     if(!status){
-      sub.textContent="Локальный каталог · автопроверка оригинала";
+      sub.textContent="Локальный каталог · автопроверка состава";
       body.innerHTML=connectBlock()+
         '<div class="sync-stats"><div class="stat"><b>'+activeProducts.length+'</b><span>позиций у нас</span></div>'+
         '<div class="stat"><b>'+promos.length+'</b><span>акций с датой</span></div>'+
-        '<div class="stat"><b>'+money(Math.round(activeProducts.reduce((s,p)=>s+p.price,0)/activeProducts.length))+'</b><span>средний чек</span></div></div>'+
+        '<div class="stat"><b>'+fmtDate(PRICES_VERIFIED)+'</b><span>цены сверены</span></div></div>'+
+        priceNote()+
         (endpoint()
           ?'<div class="sync-info">Скрипт подключён, но снимок оригинала ещё не создан. Нажмите «Проверить сейчас» — первая проверка создаст точку отсчёта.</div>'
-          :'<div class="sync-info">Автопроверка включится, как только будет указан адрес скрипта. Тогда индикатор начнёт показывать новые, снятые и подорожавшие позиции.</div>')+
+          :'')+
         (promos.length?'<div class="sync-group"><h3>Ближайшие окончания акций</h3>'+promos.slice(0,6).map(p=>'<div class="sync-row"><span>'+p.name+'</span><em>до '+fmtDate(p.promoUntil)+'</em><button onclick="jumpTo('+p.id+')">В каталоге</button></div>').join("")+'</div>':'');
       return;
     }
@@ -624,10 +630,10 @@ const Sync=(function(){
     let html=connectBlock()+'<div class="sync-stats">'+
       '<div class="stat"><b>'+(status.total||0)+'</b><span>на оригинале</span></div>'+
       '<div class="stat"><b>'+activeProducts.length+'</b><span>у нас</span></div>'+
-      '<div class="stat"><b>'+n+'</b><span>расхождений</span></div></div>';
+      '<div class="stat"><b>'+n+'</b><span>расхождений</span></div></div>'+priceNote();
     if(status.error)html+='<div class="sync-info">Последняя попытка проверки завершилась ошибкой: '+String(status.error).slice(0,180)+'</div>';
     if(status.firstRun)html+='<div class="sync-info">Создан первый снимок каталога. Со следующей проверки здесь появятся изменения.</div>';
-    if(!n&&!status.firstRun)html+='<div class="sync-empty"><b>Расхождений нет</b>Цены и состав каталога совпадают с оригиналом.</div>';
+    if(!n&&!status.firstRun)html+='<div class="sync-empty"><b>Состав совпадает</b>Набор позиций на оригинале и у нас одинаковый.</div>';
     if((c.added||[]).length)html+='<div class="sync-group add"><h3>Новые на оригинале · '+c.added.length+'</h3>'+rows(c.added,"added")+'</div>';
     if((c.up||[]).length)html+='<div class="sync-group up"><h3>Подорожали · '+c.up.length+'</h3>'+rows(c.up,"up")+'</div>';
     if((c.down||[]).length)html+='<div class="sync-group down"><h3>Подешевели · '+c.down.length+'</h3>'+rows(c.down,"down")+'</div>';
@@ -639,7 +645,7 @@ const Sync=(function(){
 
 /* ===== UI ===== */
 const grid=document.getElementById("productGrid"),searchInput=document.getElementById("searchInput"),searchClear=document.getElementById("searchClear");
-const resultCount=document.getElementById("resultCount"),activeCount=document.getElementById("activeCount"),promoPill=document.getElementById("promoPill");
+const resultCount=document.getElementById("resultCount"),activeCount=document.getElementById("activeCount"),promoPill=document.getElementById("promoPill"),verifiedPill=document.getElementById("verifiedPill");
 const productModal=document.getElementById("productModal"),cartModal=document.getElementById("cartModal"),syncModal=document.getElementById("syncModal");
 let currentList=activeProducts.slice(),currentIndex=-1,lastFocus=null;
 
@@ -674,6 +680,7 @@ function driftHtml(p){
 function renderProducts(list){
   currentList=list.slice();
   activeCount.textContent=activeProducts.length+" товаров";
+  verifiedPill.textContent="Цены сверены "+fmtDate(PRICES_VERIFIED);
   resultCount.textContent="Показано: "+list.length;
   const promos=activeProducts.filter(p=>p.promoUntil).sort((a,b)=>a.promoUntil.localeCompare(b.promoUntil));
   promoPill.textContent=promos.length?("Ближайшая акция до "+fmtDate(promos[0].promoUntil)):"Акций с ограничением нет";
@@ -781,10 +788,10 @@ function resetSearch(){searchInput.value="";searchClear.classList.remove("show")
 
 let sdeb=null;
 searchInput.addEventListener("input",e=>{
-  const raw=e.target.value,t=raw.trim().toLowerCase();
+  const raw=e.target.value,t=raw.trim();
   searchClear.classList.toggle("show",raw.length>0);
   renderProducts(currentFiltered());
-  clearTimeout(sdeb);if(t.length>=2)sdeb=setTimeout(()=>Analytics.search(raw.trim()),700);
+  clearTimeout(sdeb);if(t.length>=2)sdeb=setTimeout(()=>Analytics.search(t),700);
 });
 searchClear.addEventListener("click",resetSearch);
 grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c||e.target.closest("button"))return;openProduct(Number(c.dataset.id))});
