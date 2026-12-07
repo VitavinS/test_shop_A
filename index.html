@@ -3,912 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agenyz Lite — каталог натуральной продукции</title>
-<meta name="description" content="Каталог продукции Agenyz: описания товаров, актуальные цены, категории, поиск, корзина и заказ через WhatsApp.">
+<title>Новогоднее предложение — Agenyz</title>
 <style>
-:root{
-  --primary:#009688;--primary-dark:#00796b;--primary-soft:#e0f2f1;--primary-line:#b2dfdb;
-  --accent:#ff6f00;--accent-soft:#fff3e0;--danger:#d32f2f;--danger-soft:#ffebee;
-  --ok:#2e7d32;--ok-soft:#e8f5e9;--info:#0288d1;--info-soft:#e1f5fe;--warn:#f9a825;
-  --bg:#f6faf9;--surface:#fff;--surface-2:#f0f7f6;--text:#173230;--muted:#5f7775;
-  --line:#d7e7e5;--scrim:rgba(10,32,30,.58);--radius:12px;
-  --shadow:0 10px 30px rgba(0,77,64,.08);--shadow-hover:0 16px 40px rgba(0,77,64,.14);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--primary) var(--primary-soft)}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);line-height:1.5;min-height:100vh;
-  background:radial-gradient(1200px 600px at 10% -10%,rgba(0,150,136,.10),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(255,111,0,.07),transparent 55%),var(--bg)}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:var(--primary-soft)}
-::-webkit-scrollbar-thumb{background:var(--primary);border-radius:99px;border:2px solid var(--primary-soft)}
-::-webkit-scrollbar-thumb:hover{background:var(--primary-dark)}
-.container{max-width:1200px;margin:0 auto;padding:0 1rem}
-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
-header.scrolled{box-shadow:0 6px 22px rgba(0,77,64,.10)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:.7rem;min-height:66px;padding:.6rem 0}
-.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.1;flex-shrink:0}
-.brand strong{font-size:1.3rem;color:var(--primary-dark);letter-spacing:.3px}
-.brand span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
-.nav-actions{display:flex;align-items:center;gap:.55rem;min-width:0}
-.phone-link{color:var(--primary-dark);text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
-.sync-chip{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--surface-2);color:var(--primary-dark);
-  padding:.45rem .8rem;border-radius:99px;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;max-width:230px;font-family:inherit}
-.sync-chip:hover{border-color:var(--primary);background:var(--primary-soft)}
-.sync-dot{width:9px;height:9px;border-radius:99px;background:var(--muted);flex-shrink:0}
-.sync-chip[data-state="ok"] .sync-dot{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
-.sync-chip[data-state="changes"]{border-color:#ffcc80;background:var(--accent-soft);color:#a35200}
-.sync-chip[data-state="changes"] .sync-dot{background:var(--accent);box-shadow:0 0 0 3px rgba(255,111,0,.22);animation:pulse 1.6s infinite}
-.sync-chip[data-state="loading"] .sync-dot{background:var(--info);animation:pulse 1s infinite}
-.sync-chip[data-state="error"]{border-color:#ffcdd2;background:var(--danger-soft);color:#b71c1c}
-.sync-chip[data-state="error"] .sync-dot{background:var(--danger)}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
-.sync-num{background:var(--accent);color:#fff;font-size:.7rem;min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:0 .3rem}
-.cart-btn{display:inline-flex;align-items:center;gap:.5rem;border:none;cursor:pointer;background:linear-gradient(135deg,var(--primary),#26b6a8);color:#fff;padding:.6rem 1rem;border-radius:99px;font-weight:700;box-shadow:0 6px 16px rgba(0,150,136,.28);flex-shrink:0;font-family:inherit;font-size:.95rem}
-.cart-btn:hover{filter:brightness(1.05)}
-.cart-count{background:var(--accent);color:#fff;font-size:.72rem;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:0 .35rem}
-.cart-count.bump{animation:bump .42s cubic-bezier(.2,.8,.2,1)}
-@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.38)}100%{transform:scale(1)}}
-.hero{padding:3rem 0 2.1rem;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 180deg at 50% 50%,transparent,rgba(0,150,136,.08),transparent 30%);animation:spin 22s linear infinite;pointer-events:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero .container{position:relative}
-.hero h1{font-size:clamp(1.7rem,4vw,2.5rem);color:var(--primary-dark);margin-bottom:.6rem}
-.hero p{color:var(--muted);max-width:660px;margin:0 auto}
-.hero-stats{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
-.pill{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.45rem .9rem;font-size:.85rem;color:var(--primary-dark);font-weight:600;box-shadow:var(--shadow)}
-.pill.verified{background:var(--ok-soft);border-color:#c8e6c9;color:#1b5e20}
-.products{padding:1rem 0 3rem}
-.toolbar{display:flex;gap:.75rem;align-items:center;margin-bottom:.85rem;flex-wrap:wrap}
-.search-wrap{position:relative;flex:1;min-width:230px}
-.search-box{width:100%;padding:.9rem 2.8rem .9rem 1rem;border:2px solid var(--line);border-radius:var(--radius);font-size:1rem;background:var(--surface);color:var(--text);transition:.2s;font-family:inherit}
-.search-box:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(0,150,136,.12)}
-.search-clear{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);border:none;background:var(--surface-2);color:var(--muted);width:28px;height:28px;border-radius:99px;cursor:pointer;display:none;font-size:1rem}
-.search-clear.show{display:block}
-.sort-wrap{display:flex;align-items:center;gap:.5rem;font-size:.76rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-.sort-wrap select{appearance:none;-webkit-appearance:none;border:2px solid var(--line);border-radius:var(--radius);cursor:pointer;
-  background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300796b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right .75rem center;
-  padding:.72rem 2.2rem .72rem .85rem;font-family:inherit;font-size:.88rem;font-weight:600;color:var(--primary-dark);letter-spacing:0;text-transform:none}
-.sort-wrap select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(0,150,136,.12)}
-.filterbar{display:flex;align-items:center;gap:.8rem;margin-bottom:1.15rem}
-.chips{display:flex;gap:.45rem;overflow-x:auto;padding:.3rem .1rem .55rem;flex:1;min-width:0;scrollbar-width:thin;scrollbar-color:var(--primary-line) var(--primary-soft);scroll-snap-type:x proximity}
-.chips::-webkit-scrollbar{height:6px}
-.chips::-webkit-scrollbar-track{background:var(--primary-soft);border-radius:99px}
-.chips::-webkit-scrollbar-thumb{background:var(--primary-line);border-radius:99px;border:none}
-.chips::-webkit-scrollbar-thumb:hover{background:var(--primary)}
-.chip{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);background:var(--surface);color:var(--primary-dark);font-family:inherit;font-size:.82rem;font-weight:700;padding:.45rem .85rem;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:.18s;white-space:nowrap}
-.chip:hover{border-color:var(--primary);background:var(--primary-soft)}
-.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--primary),#26b6a8);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(0,150,136,.26)}
-.chip b{font-size:.72rem;font-weight:800;opacity:.65}
-.chip[aria-pressed="true"] b{opacity:.9}
-.filter-meta{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
-.result-count{font-size:.82rem;color:var(--muted);white-space:nowrap}
-.reset-link{border:none;background:none;color:var(--primary-dark);font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;text-decoration:underline;white-space:nowrap}
-.reset-link[hidden]{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s;animation:cardIn .4s ease backwards;animation-delay:calc(var(--i,0)*18ms)}
-@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
-.card:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.card-img{position:relative;height:205px;background:linear-gradient(145deg,var(--primary-soft),#f7fffd);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.card-img img{width:100%;height:100%;object-fit:contain;padding:12px;transition:transform .3s}
-.card:hover .card-img img{transform:scale(1.05)}
-.card-hint{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,121,107,.9));color:#fff;font-size:.76rem;font-weight:700;padding:1.5rem .8rem .5rem;opacity:0;transition:opacity .2s;text-align:center}
-.card:hover .card-hint{opacity:1}
-.promo-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:99px;box-shadow:0 3px 10px rgba(255,111,0,.35)}
-.sale-badge{position:absolute;top:10px;right:10px;background:var(--danger);color:#fff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:99px}
-.new-badge{position:absolute;top:10px;left:10px;background:var(--ok);color:#fff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:99px;box-shadow:0 3px 10px rgba(46,125,50,.3)}
-.card-body{padding:1rem;display:flex;flex-direction:column;flex:1}
-.card-tag{font-size:.67rem;text-transform:uppercase;letter-spacing:.08em;color:var(--primary);font-weight:800;margin-bottom:.35rem}
-.card-title{font-size:1rem;font-weight:700;line-height:1.3;margin-bottom:.4rem;min-height:2.6em}
-.card-desc{font-size:.84rem;color:var(--muted);margin-bottom:.85rem;flex:1}
-.card-price{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.5rem;flex-wrap:wrap}
-.price-current{font-size:1.3rem;font-weight:800;color:var(--primary-dark)}
-.price-old{font-size:.85rem;text-decoration:line-through;color:var(--muted)}
-.drift{display:flex;align-items:center;gap:.35rem;font-size:.74rem;font-weight:700;padding:.35rem .55rem;border-radius:8px;margin-bottom:.7rem}
-.drift.up{background:var(--danger-soft);color:#b71c1c}
-.drift.down{background:var(--ok-soft);color:#1b5e20}
-.drift.gone{background:var(--accent-soft);color:#a35200}
-.card-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:.5rem;margin-top:auto}
-.btn{width:100%;padding:.75rem;border:none;border-radius:10px;cursor:pointer;background:linear-gradient(135deg,var(--primary),#26b6a8);color:#fff;font-weight:700;font-size:.95rem;transition:filter .2s,transform .1s;text-align:center;text-decoration:none;display:inline-block;font-family:inherit}
-.btn:hover{filter:brightness(1.06)}
-.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.6;cursor:progress}
-.btn.ghost,.btn.secondary{background:var(--surface-2);color:var(--primary-dark);border:1px solid var(--line)}
-.no-results{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--muted)}
-.no-results button{margin-top:1rem;width:auto;padding:.6rem 1.4rem}
-.pm,.sync{display:none;position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(4px);z-index:250;align-items:center;justify-content:center;padding:1rem}
-.pm.open,.sync.open{display:flex}
-.pm-panel{position:relative;background:var(--surface);border-radius:18px;width:min(940px,100%);max-height:92vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pmIn .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes pmIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-.pm-close{position:absolute;top:12px;right:12px;z-index:3;border:none;background:rgba(255,255,255,.92);width:38px;height:38px;border-radius:99px;font-size:1.4rem;cursor:pointer;color:var(--muted);box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.pm-close:hover{color:var(--primary-dark)}
-.pm-media{position:relative;background:linear-gradient(150deg,var(--primary-soft),#f4fffd 60%,var(--accent-soft));display:flex;align-items:center;justify-content:center;padding:2rem;min-height:340px}
-.pm-media img{max-width:100%;max-height:400px;object-fit:contain;filter:drop-shadow(0 16px 30px rgba(0,77,64,.18))}
-.pm-badges{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:.4rem;align-items:flex-start}
-.pm-info{padding:2rem 1.8rem;overflow-y:auto;display:flex;flex-direction:column}
-.pm-tag{display:inline-block;align-self:flex-start;background:var(--primary-soft);color:var(--primary-dark);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .7rem;border-radius:99px;margin-bottom:.7rem}
-.pm-info h2{font-size:1.4rem;line-height:1.25;margin-bottom:.4rem;padding-right:2rem}
-.pm-tagline{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
-.pm-price{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:1rem}
-.pm-price .price-current{font-size:1.7rem}
-.pm-save{background:var(--accent-soft);color:#b35300;font-size:.75rem;font-weight:800;padding:.25rem .6rem;border-radius:99px}
-.pm-points{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
-.pm-point{background:var(--surface-2);border:1px solid var(--line);color:var(--primary-dark);font-size:.78rem;font-weight:600;padding:.35rem .7rem;border-radius:99px}
-.pm-about h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--primary);margin-bottom:.4rem}
-.pm-about p{font-size:.92rem;margin-bottom:1rem}
-.pm-note{font-size:.76rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--primary-line);padding:.6rem .7rem;border-radius:0 8px 8px 0;margin-bottom:1rem}
-.pm-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:auto}
-.pm-nav{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
-.pm-nav button{border:none;background:none;color:var(--primary-dark);font-weight:700;font-size:.82rem;cursor:pointer;padding:.3rem .4rem;border-radius:6px;font-family:inherit}
-.pm-nav button:hover{background:var(--primary-soft)}
-.pm-nav span{font-size:.78rem;color:var(--muted)}
-.sync-panel{position:relative;background:var(--surface);border-radius:18px;width:min(720px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pmIn .3s cubic-bezier(.2,.8,.2,1)}
-.sync-head{padding:1.3rem 1.5rem;border-bottom:1px solid var(--line);background:linear-gradient(135deg,var(--primary-soft),#fff);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-.sync-head h2{font-size:1.2rem;color:var(--primary-dark)}
-.sync-head p{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.sync-body{padding:1.2rem 1.5rem;overflow-y:auto;flex:1}
-.sync-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin-bottom:1.1rem}
-.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem}
-.stat b{display:block;font-size:1.35rem;color:var(--primary-dark);line-height:1.2}
-.stat span{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
-.sync-connect{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:.85rem;margin-bottom:1.1rem}
-.sync-connect label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:var(--primary-dark);margin-bottom:.45rem}
-.connect-row{display:flex;gap:.5rem;flex-wrap:wrap}
-.connect-row input{flex:1;min-width:210px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:9px;font-size:.8rem;background:var(--surface);color:var(--text);font-family:inherit}
-.connect-row input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,150,136,.12)}
-.connect-row button{border:none;background:var(--primary);color:#fff;font-weight:700;font-size:.82rem;padding:.6rem 1rem;border-radius:9px;cursor:pointer;font-family:inherit}
-.connect-hint{font-size:.75rem;color:var(--muted);margin-top:.45rem}
-.connect-hint.ok{color:var(--ok);font-weight:600}
-.connect-hint.bad{color:var(--danger);font-weight:600}
-.sync-group{margin-bottom:1.1rem}
-.sync-group h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
-.sync-group.add h3{color:var(--ok)}.sync-group.del h3{color:#a35200}
-.sync-group.up h3{color:var(--danger)}.sync-group.down h3{color:var(--ok)}
-.sync-row{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;margin-bottom:.4rem;font-size:.86rem;background:var(--surface)}
-.sync-row em{font-style:normal;color:var(--muted);font-size:.8rem;white-space:nowrap}
-.sync-row s{color:var(--muted)}
-.sync-row button{border:none;background:var(--primary-soft);color:var(--primary-dark);font-size:.74rem;font-weight:700;padding:.3rem .6rem;border-radius:99px;cursor:pointer;white-space:nowrap;font-family:inherit}
-.sync-row button:hover{background:var(--primary-line)}
-.sync-empty{text-align:center;color:var(--muted);padding:1.5rem .5rem;font-size:.9rem}
-.sync-empty b{display:block;color:var(--ok);font-size:1rem;margin-bottom:.3rem}
-.sync-info{font-size:.82rem;color:var(--muted);background:var(--accent-soft);border:1px dashed #ffcc80;padding:.7rem .8rem;border-radius:10px;margin-bottom:1rem}
-.sync-info.calm{background:var(--info-soft);border-color:#b3e5fc}
-.sync-foot{padding:1rem 1.5rem;border-top:1px solid var(--line);display:flex;gap:.6rem;flex-wrap:wrap}
-.sync-foot .btn{width:auto;flex:1;min-width:170px;padding:.65rem 1rem;font-size:.88rem}
-.modal{display:none;position:fixed;inset:0;background:var(--scrim);z-index:200;justify-content:flex-end}
-.modal.open{display:flex}
-.cart-panel{background:var(--surface);width:min(420px,100%);height:100%;padding:1.4rem;display:flex;flex-direction:column;animation:slideIn .28s ease;box-shadow:-12px 0 40px rgba(0,0,0,.18)}
-@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
-.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1rem}
-.cart-header h2{font-size:1.25rem;color:var(--primary-dark)}
-.close-btn{border:none;background:var(--surface-2);width:36px;height:36px;border-radius:99px;font-size:1.3rem;cursor:pointer;color:var(--muted)}
-.cart-items{flex:1;overflow-y:auto;padding-right:.25rem}
-.cart-item{display:flex;justify-content:space-between;gap:.75rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
-.cart-item-name{font-weight:600;font-size:.92rem}
-.cart-item-meta{font-size:.8rem;color:var(--muted);margin-top:.2rem}
-.qty-controls{display:flex;align-items:center;gap:.4rem;margin-top:.4rem}
-.qty-btn{width:26px;height:26px;border-radius:99px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-weight:700;color:var(--primary-dark);font-family:inherit}
-.remove-btn{border:none;background:none;color:var(--danger);cursor:pointer;font-size:.8rem;align-self:flex-start;font-family:inherit}
-.cart-footer{border-top:2px solid var(--line);padding-top:1rem;margin-top:1rem}
-.cart-total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;margin-bottom:.8rem}
-.delivery-note{font-size:.82rem;color:var(--muted);text-align:center;background:var(--accent-soft);border:1px dashed #ffcc80;padding:.6rem;border-radius:10px;margin-bottom:.8rem}
-.cart-actions{display:grid;gap:.6rem}
-.empty-cart{text-align:center;color:var(--muted);padding:2rem 0}
-.toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);background:#12302e;color:#e6f4f2;padding:.75rem 1.2rem;border-radius:99px;font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;z-index:400;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-footer{background:#12302e;color:#cfe4e2;padding:2rem 0;margin-top:2rem}
-footer a{color:#7fe0d6;text-decoration:none}
-.footer-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
-.footer-note{font-size:.8rem;color:#91aaa8}
-.consent{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:300;background:#12302e;color:#e6f4f2;border:1px solid rgba(127,224,214,.25);border-radius:14px;padding:.9rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;box-shadow:0 16px 40px rgba(0,0,0,.3);animation:consentIn .35s ease}
-.consent[hidden]{display:none}
-@keyframes consentIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.consent p{font-size:.82rem;max-width:640px}
-.consent-actions{display:flex;gap:.6rem;align-items:center;flex-shrink:0}
-.consent-btn{border:none;background:var(--primary);color:#fff;padding:.5rem 1rem;border-radius:99px;font-weight:700;cursor:pointer;font-family:inherit}
-.consent-link{border:none;background:none;color:#9fc5c2;font-size:.8rem;cursor:pointer;text-decoration:underline;font-family:inherit}
-@media(max-width:900px){.phone-link{display:none}}
-@media(max-width:820px){
-  .pm-panel{grid-template-columns:1fr;max-height:94vh;overflow-y:auto}
-  .pm-media{min-height:230px;padding:1.5rem}.pm-media img{max-height:250px}
-  .pm-info{padding:1.4rem;overflow:visible}.pm-actions{grid-template-columns:1fr}
-}
-@media(max-width:640px){
-  .brand span{display:none}
-  .sync-label{display:none}
-  .sync-chip{padding:.45rem .6rem}
-  .sort-wrap span{display:none}
-  .filterbar{flex-wrap:wrap}
-  .filter-meta{width:100%;justify-content:space-between}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1rem}
-  .card-img{height:175px}.card-actions{grid-template-columns:1fr}
-  .consent{flex-direction:column;align-items:stretch}.consent-actions{justify-content:flex-end}
-  .sync-head,.sync-body,.sync-foot{padding-left:1rem;padding-right:1rem}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: #1a1a1a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px 20px;
+  }
+  .page {
+    width: 900px;
+    background: linear-gradient(180deg, #0a2e1f 0%, #1a4a35 40%, #0a2e1f 100%);
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #d4af37;
+    box-shadow: 0 0 80px rgba(212, 175, 55, 0.4);
+  }
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.2) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .snowflake {
+    position: absolute;
+    color: rgba(212, 175, 55, 0.35);
+    font-size: 24px;
+    animation: fall 14s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(1800px) rotate(360deg); opacity: 0; }
+  }
+  
+  /* БАННЕР */
+  .banner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 60px 50px 50px;
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.15) 0%, transparent 100%);
+    border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+  }
+  .brand {
+    font-size: 32px;
+    letter-spacing: 15px;
+    color: #d4af37;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+  }
+  .banner-title {
+    font-size: 64px;
+    font-weight: bold;
+    color: #f5e6c8;
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+    line-height: 1.1;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+  }
+  .banner-subtitle {
+    font-size: 28px;
+    color: #d4af37;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+  .banner-divider {
+    width: 250px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    margin: 0 auto;
+  }
+  .year-badge {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 30px;
+    border: 2px solid #d4af37;
+    border-radius: 30px;
+    font-size: 22px;
+    color: #d4af37;
+    letter-spacing: 4px;
+    font-weight: bold;
+  }
+  
+  /* НАБОРЫ */
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 50px;
+  }
+  .set {
+    background: rgba(212, 175, 55, 0.08);
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    border-radius: 15px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+  }
+  .set:hover {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: #d4af37;
+    transform: translateX(5px);
+  }
+  .set-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .set-icon {
+    font-size: 36px;
+    margin-right: 15px;
+  }
+  .set-name {
+    font-size: 26px;
+    font-weight: bold;
+    color: #d4af37;
+    flex: 1;
+  }
+  .set-products {
+    font-size: 17px;
+    color: #e8d5a8;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    padding-left: 51px;
+  }
+  .set-desc {
+    font-size: 16px;
+    color: #c9b896;
+    font-style: italic;
+    padding-left: 51px;
+    line-height: 1.4;
+  }
+  
+  /* ФУТЕР */
+  .footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 50px 60px;
+    border-top: 2px solid rgba(212, 175, 55, 0.4);
+    background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 55, 0.1) 100%);
+  }
+  .ornament {
+    font-size: 32px;
+    color: #d4af37;
+    margin-bottom: 25px;
+    letter-spacing: 15px;
+  }
+  .cta {
+    font-size: 26px;
+    color: #d4af37;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+  }
+  .author {
+    font-size: 18px;
+    color: #c9b896;
+    letter-spacing: 3px;
+  }
 </style>
 </head>
 <body>
-
-<noscript><div><img src="https://mc.yandex.ru/watch/114262393" style="position:absolute;left:-9999px" alt=""></div></noscript>
-
-<header id="siteHeader">
-  <div class="container nav">
-    <a class="brand" href="#top"><strong>Agenyz Lite</strong><span>натуральная продукция</span></a>
-    <div class="nav-actions">
-      <button class="sync-chip" id="syncChip" data-state="idle" onclick="openSync()" aria-label="Состояние сверки с оригинальным каталогом">
-        <span class="sync-dot"></span><span class="sync-label" id="syncLabel">Каталог</span><span class="sync-num" id="syncNum" hidden>0</span>
-      </button>
-      <a class="phone-link" href="tel:+79934627818">+7 993 462-78-18</a>
-      <button class="cart-btn" onclick="toggleCart()">Корзина <span class="cart-count" id="cartCount">0</span></button>
-    </div>
+<div class="page">
+  <!-- Снежинки -->
+  <div class="snowflake" style="left: 8%; animation-delay: 0s;">❄</div>
+  <div class="snowflake" style="left: 22%; animation-delay: 3s;">❄</div>
+  <div class="snowflake" style="left: 38%; animation-delay: 6s;">❄</div>
+  <div class="snowflake" style="left: 55%; animation-delay: 2s;">❄</div>
+  <div class="snowflake" style="left: 72%; animation-delay: 9s;">❄</div>
+  <div class="snowflake" style="left: 88%; animation-delay: 5s;">❄</div>
+  
+  <!-- БАННЕР -->
+  <div class="banner">
+    <div class="brand">A G E N Y Z</div>
+    <div class="banner-title">НОВОГОДНЕЕ<br>ПРЕДЛОЖЕНИЕ</div>
+    <div class="banner-subtitle">Дари не вещи — дари ресурс</div>
+    <div class="banner-divider"></div>
+    <div class="year-badge">2 0 2 7</div>
   </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="container">
-      <h1>Каталог продукции Agenyz</h1>
-      <p>Категории, поиск и описание у каждого товара. Заказ в один клик через WhatsApp, акции исчезают автоматически по окончании срока.</p>
-      <div class="hero-stats">
-        <span class="pill" id="activeCount">Каталог продукции</span>
-        <span class="pill verified" id="verifiedPill">Цены сверены вручную</span>
-        <span class="pill" id="promoPill">Акции под контролем</span>
+  
+  <!-- НАБОРЫ -->
+  <div class="content">
+    <div class="set">
+      <div class="set-header">
+        <div class="set-icon">🎁</div>
+        <div class="set-name">Здоровье для родителей</div>
       </div>
+      <div class="set-products">Витамин С&Цинк + ОктоМагний + К2Д3-Буст + DIM&ИНДОЛ + True Paste</div>
+      <div class="set-desc">Чтобы они пережили зиму без простуд, с крепким сном и спокойными нервами</div>
     </div>
-  </section>
-
-  <section class="products container">
-    <div class="toolbar">
-      <div class="search-wrap">
-        <input id="searchInput" class="search-box" type="search" placeholder="Поиск: коллаген, магний, чай, детокс…  (клавиша /)" autocomplete="off">
-        <button class="search-clear" id="searchClear" aria-label="Очистить поиск">×</button>
+    
+    <div class="set">
+      <div class="set-header">
+        <div class="set-icon">🎁</div>
+        <div class="set-name">Красота и молодость</div>
       </div>
-      <label class="sort-wrap"><span>Сортировка</span>
-        <select id="sortSelect" aria-label="Сортировка товаров">
-          <option value="default">Как в каталоге</option>
-          <option value="price-asc">Сначала дешевле</option>
-          <option value="price-desc">Сначала дороже</option>
-          <option value="discount">Сначала со скидкой</option>
-          <option value="name">По названию А–Я</option>
-        </select>
-      </label>
+      <div class="set-products">3П-Коллаген + 3Д-Матрикс + Сыворотка Ботокс + Крем-эксперт + True Paste</div>
+      <div class="set-desc">Кожа, волосы, зубы, суставы — всё, что нужно женщине, чтобы войти в новый год обновлённой</div>
     </div>
-
-    <div class="filterbar">
-      <div class="chips" id="chips" role="group" aria-label="Категории каталога"></div>
-      <div class="filter-meta">
-        <span class="result-count" id="resultCount"></span>
-        <button class="reset-link" id="resetFilters" hidden onclick="resetAll()">Сбросить</button>
+    
+    <div class="set">
+      <div class="set-header">
+        <div class="set-icon">🎁</div>
+        <div class="set-name">Энергия для мужчины</div>
       </div>
+      <div class="set-products">СеллГенетикс + ОктоМагний + Фукоидан Иммун+ + АльфаОмега-Q10</div>
+      <div class="set-desc">Для тех, кто держит удар</div>
     </div>
-
-    <div class="grid" id="productGrid"></div>
-  </section>
-</main>
-
-<footer>
-  <div class="container footer-inner">
-    <div>
-      <strong>Agenyz Lite</strong>
-      <div class="footer-note">Заказы и консультация: <a href="tel:+79934627818">+7 993 462-78-18</a> · <a href="https://wa.me/79934627818" target="_blank" rel="noopener">WhatsApp</a></div>
+    
+    <div class="set">
+      <div class="set-header">
+        <div class="set-icon">🎁</div>
+        <div class="set-name">Иммунитет для семьи</div>
+      </div>
+      <div class="set-products">Фукоидан Иммун+ + Иммун Кидиз + Вита Кидиз + Витамин С&Цинк + чай Индиго</div>
+      <div class="set-desc">Вся семья под защитой в сезон простуд</div>
     </div>
-    <div class="footer-note">© 2026 · БАД не является лекарственным средством</div>
-  </div>
-</footer>
-
-<div class="pm" id="productModal" onclick="if(event.target===this)closeProduct()">
-  <div class="pm-panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-    <button class="pm-close" id="pmClose" onclick="closeProduct()" aria-label="Закрыть описание">×</button>
-    <div class="pm-media"><div class="pm-badges" id="pmBadges"></div><img id="pmImage" src="" alt=""></div>
-    <div class="pm-info">
-      <span class="pm-tag" id="pmTag"></span>
-      <h2 id="pmTitle"></h2>
-      <p class="pm-tagline" id="pmTagline"></p>
-      <div class="pm-price"><span class="price-current" id="pmPrice"></span><span class="price-old" id="pmOld"></span><span class="pm-save" id="pmSave"></span></div>
-      <div id="pmDrift"></div>
-      <div class="pm-points" id="pmPoints"></div>
-      <div class="pm-about"><h3>Описание</h3><p id="pmAbout"></p></div>
-      <p class="pm-note" id="pmNote"></p>
-      <div class="pm-actions"><button class="btn" id="pmAdd">В корзину</button><a class="btn secondary" id="pmAsk" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
-      <div class="pm-nav"><button onclick="stepProduct(-1)">← Предыдущий</button><span id="pmCounter"></span><button onclick="stepProduct(1)">Следующий →</button></div>
+    
+    <div class="set">
+      <div class="set-header">
+        <div class="set-icon">🎁</div>
+        <div class="set-name">Бюджетный набор</div>
+      </div>
+      <div class="set-products">Витамин С&Цинк + True Paste + чай с фитолином</div>
+      <div class="set-desc">Полезный и стильный подарок без переплаты</div>
     </div>
   </div>
-</div>
-
-<div class="sync" id="syncModal" onclick="if(event.target===this)closeSync()">
-  <div class="sync-panel" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
-    <div class="sync-head">
-      <div><h2 id="syncTitle">Сверка с оригиналом</h2><p id="syncSub">agenyz.ru/catalog · состав каталога проверяется раз в сутки</p></div>
-      <button class="close-btn" onclick="closeSync()" aria-label="Закрыть">×</button>
-    </div>
-    <div class="sync-body" id="syncBody"></div>
-    <div class="sync-foot">
-      <button class="btn" id="syncRun" onclick="runSyncNow()">Проверить сейчас</button>
-      <a class="btn secondary" href="https://agenyz.ru/catalog" target="_blank" rel="noopener">Открыть оригинал</a>
-    </div>
+  
+  <!-- ФУТЕР -->
+  <div class="footer">
+    <div class="ornament">✦ ✦ ✦</div>
+    
   </div>
 </div>
-
-<div class="modal" id="cartModal" onclick="if(event.target===this)toggleCart(false)">
-  <div class="cart-panel" role="dialog" aria-modal="true" aria-label="Корзина">
-    <div class="cart-header"><h2>Ваша корзина</h2><button class="close-btn" onclick="toggleCart(false)" aria-label="Закрыть">×</button></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-footer">
-      <div class="cart-total"><span>Итого</span><span id="cartTotal">0 &#8381;</span></div>
-      <p class="delivery-note">Стоимость доставки рассчитывается индивидуально менеджером</p>
-      <div class="cart-actions"><button class="btn" onclick="checkout()">Оформить заказ в WhatsApp</button><button class="btn secondary" onclick="clearCart()">Очистить корзину</button></div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div class="consent" id="consentBar" hidden>
-  <p>Мы используем cookies и обезличенную статистику посещений (страна, город, интерес к товарам), чтобы улучшать каталог. Аналитика не собирает имена, телефоны и адреса.</p>
-  <div class="consent-actions"><button class="consent-link" id="consentNo">Без статистики</button><button class="consent-btn" id="consentYes">Хорошо</button></div>
-</div>
-
-<script>
-const ANALYTICS_CONFIG={
-  METRIKA_ID:114262393,
-  REPORT_URL:"",
-  ENDPOINT_KEY:"agenyz_report_url",
-  GEO_APIS:["https://ipwho.is/","https://ipapi.co/json/"],
-  CONSENT_KEY:"agenyz_analytics_consent",
-  LOCAL_BUFFER_KEY:"agenyz_stats_local",
-  SYNC_CACHE_KEY:"agenyz_sync_status",
-  SYNC_TTL_HOURS:12,
-  VIEW_KEY:"agenyz_view"
-};
-const RUB="\u20BD",WHATSAPP_PHONE="79934627818",IMG="https://front.agenyz.ru/";
-const PRICES_VERIFIED="2026-11-25";
-const EP_RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
-function endpoint(){
-  try{const v=localStorage.getItem(ANALYTICS_CONFIG.ENDPOINT_KEY);if(v&&EP_RE.test(v))return v}catch(e){}
-  return ANALYTICS_CONFIG.REPORT_URL||"";
-}
-
-const RAW=[
-[99,"Промонабор «Сердце и сосуды»","Промонабор","Комплекс для поддержки сердца и сосудов","Акционный набор для поддержки сердечно-сосудистой системы: омега-3, коэнзим Q10, магний и венотонизирующий комплекс в одной схеме.","Сердце и сосуды|Готовая схема|Выгода 400 ₽",14780,15180,"2026-11-30","iz/fa/2-5_2000px.me72yb9.jpg"],
-[100,"Промонабор «Подарок с заботой»","Промонабор","Подарочный набор с заботой о здоровье","Подарочная подборка продуктов для здоровья и хорошего самочувствия — готовый вариант подарка близким, собирать набор самому не нужно.","Готовый подарок|Универсальный набор|Выгода 2 130 ₽",12550,14680,"","c5/54/6b05754d24292.yhesqimwdo76p4oipi6.jpg"],
-[101,"Набор «Антипаразитарный комплекс»","Выгодный набор","Активируй природную защиту","Комплексный набор растительных противопаразитарных продуктов и сорбентов для курсовой поддержки организма и комфортного пищеварения.","Готовый курс|Растительные комплексы|Выгода 1 300 ₽",10690,11990,"","y0/3z/6af57416ade64.1yxerd4tkbi6s.jpg"],
-[1,"Промонабор «Энергия мозга»","Промонабор","Комплекс для работы мозга и концентрации","Комплексный набор для поддержки памяти, внимания и умственной работоспособности. Компоненты подобраны так, чтобы дополнять друг друга в течение дня.","Память и фокус|Готовый комплекс|Выгода 420 ₽",16560,16980,"2026-11-15","f9/bz/2-3_2000px.zac4509j.jpg"],
-[2,"Набор чая 5.5 teArt","Чаи","Листовой чай с Phytolin™","Ассорти листовых чаёв с фитокомплексом Phytolin™. Разные купажи под задачи дня — от бодрого утра до спокойного вечера.","Ассорти купажей|Phytolin™|Листовой формат",3390,3990,"","v3/uj/6ab3896d57c8c.eplax1wudwmto8.jpg"],
-[3,"Набор «Чакарты» (7 шт.)","Аксессуары","Персональный гармонизатор энергии","Комплект из семи карт с символикой чакр. Используются как персональный аксессуар для настройки на день и работы с состоянием.","7 карт|Компактный формат|Персональный аксессуар",13650,0,"","i7/5g/_card_.k9aupm.jpg"],
-[4,"Осенний буст: Антистресс","Сезонный набор","Комплекс для спокойствия и концентрации","Сезонная подборка для устойчивости к нагрузкам: магний, растительные комплексы и чай для вечернего ритуала.","Спокойствие|Вечерний ритуал|Сезонная выгода",3260,3910,"","8y/at/6a8d4e71cf7c7.ulfep4des6jja29inky.jpg"],
-[5,"Набор «3П-Коллаген» (2 шт.)","Выгодный набор","Коллаген персик-манго, 2 упаковки","Две упаковки трипептидного коллагена — удобный запас на длительный курс и выгоднее поштучной покупки.","2 упаковки|Длительный курс|Экономия 1 500 ₽",8000,9500,"","dc/8j/_box_2.4pblgv1b.jpg"],
-[8,"Набор «SG-Стикер» (5 шт.)","Аксессуары","Стикеры для мобильного телефона","Комплект из пяти стикеров с силиконовым покрытием. Наклеиваются на корпус телефона или чехол.","5 штук|Силиконовое покрытие|Для телефона",4850,7600,"","ro/5h/_SG-_5_2000px.b6uftspkiq2kc3y5c3w.jpg"],
-[9,"Программа «Поддержка когнитивных функций 2.0»","Программа","Думайте быстрее, помните больше","Готовая схема из нескольких продуктов для памяти, внимания и ясности мышления. Не нужно подбирать компоненты по отдельности.","Готовая схема|Комплексный подход|Выгода 1 940 ₽",11980,13920,"","mr/zb/jpg.k08sivz85vncks1ygwblw287tr.jpg"],
-[10,"Программа «Поддержка суставов и соединительной ткани»","Программа","Двигайтесь активно. Живите свободно.","Комплекс для поддержки суставов, хрящей и соединительной ткани. Сочетает приём внутрь и локальный гель.","Суставы и хрящи|Внутрь + наружно|Выгода 2 310 ₽",14960,17270,"","hw/37/Banners_Agenyz_20002000_Joints.l4z2v1o.jpg"],
-[11,"Программа «Поддержка энергии и продуктивности»","Программа","Сохраняйте и приумножайте жизненную силу","Подборка для тонуса и работоспособности в периоды повышенных нагрузок: железо, магний, адаптогены и напитки.","Тонус|Работоспособность|Выгода 2 090 ₽",11460,13550,"","oy/9r/Banners_Agenyz_20002000_Energy.cbys1i8.jpg"],
-[12,"Программа «Поддержка оптимального веса 2.0»","Программа","Видимый результат без чувства голода","Схема для комфортного снижения веса: контроль аппетита, поддержка обмена и сохранение мышц за счёт белка.","Контроль аппетита|Сохранение мышц|Выгода 2 100 ₽",12020,14120,"","t2/0x/69ef87b222d1a.5t2l734j4r03gh50o87mzt39mva.jpeg"],
-[13,"Программа «Поддержка сердечно-сосудистой системы 2.0»","Программа","Здоровые сосуды — активное долголетие","Комплекс для поддержки сосудов и сердца: омега-3, коэнзим Q10, магний и венотонизирующий комплекс.","Сосуды и сердце|Омега-3 + Q10|Выгода 2 550 ₽",11650,14200,"","1n/r0/-jpg.5dmw746nhk4fold.jpg"],
-[14,"3П-Коллаген персик-манго","Красота и суставы","14 стиков по 4 г. Трипептидный коллаген","Трипептидный коллаген I типа в стиках со вкусом персик-манго. Дополнен гиалуроновой кислотой, эластином и пробиотиками.","14 стиков по 4 г|Гиалуроновая кислота|Вкус персик-манго",4750,0,"","yl/a9/_box_.3pe08.jpg"],
-[15,"ПЕП-Коллаген","Красота и суставы","Пептиды морского коллагена","Пептиды морского коллагена с витаминно-минеральным комплексом. Поддержка кожи, волос и ногтей изнутри.","Морской коллаген|Витамины и минералы|Кожа и волосы",5150,0,"","d9/n2/_bottle__.2z2z6.jpg"],
-[16,"ФунгоМакс","Нутрицевтика","7 ключей к здоровой жизни","Комплекс из функциональных грибов для поддержки иммунитета и адаптации к физическим и умственным нагрузкам.","Функциональные грибы|Иммунитет|Адаптогенный профиль",3860,0,"","ry/vq/_bottle_.tukzf4np4.jpg"],
-[17,"3Д-Матрикс","Красота и суставы","Молодая кожа и крепкие суставы","Комплекс для поддержки кожи и суставов: компоненты коллагенового каркаса и соединительной ткани.","Кожа и суставы|Коллагеновый каркас|Курсовой приём",4280,0,"","xn/xj/CellElixir_bottle_3-.pr5hqtg2ndk9nyz3f6s8qi.jpg"],
-[18,"К2Д3-Буст","Нутрицевтика","Контроль кальциевого обмена","Витамины D3 и K2 в связке — для нормального обмена кальция и поддержки костей.","D3 + K2|Обмен кальция|Для костей",3970,0,"","w4/64/CellElixir_bottle_23-.xd7k23srxpz2fivknbu9yqz4e8.jpg"],
-[19,"СеллГенетикс","Нутрицевтика","Активная регенерация клеток","Комплекс для поддержки клеточного обновления и общего тонуса. Базовая упаковка для курсового приёма.","Клеточный уровень|Базовая упаковка|Курсовой приём",4550,0,"","74/oy/CellElixir_bottle_2026.hvzurqvrax614t3d2l.jpg"],
-[20,"СеллГенетикс (180 капс.)","Нутрицевтика","Большой объём для длительного курса","Увеличенная упаковка СеллГенетикс на 180 капсул — выгодный формат для длительного курса без перерывов.","180 капсул|Длительный курс|Выгодный формат",13290,0,"","li/bg/CellElixir_bottle_2026.z3frrrpg.jpg"],
-[21,"АльфаОмега-Q10","Нутрицевтика","Здоровье сердца, мозга и красота","Омега-3 с коэнзимом Q10 для поддержки сердца, мозга и качества кожи.","Омега-3|Коэнзим Q10|Сердце и мозг",3850,0,"","sp/wg/CellElixir_bottle_.yeq8y76dhtg.jpg"],
-[22,"КарбоМинор","Нутрицевтика","Контроль глюкозы и сахара в крови","Комплекс для поддержки углеводного обмена и стабильного уровня сахара при сбалансированном рационе.","Углеводный обмен|Контроль тяги к сладкому|Растительные компоненты",3260,0,"","t2/k5/CellElixir_bottle_.mppiry4pj30b5imozc.jpg"],
-[23,"Сустадекс","Нутрицевтика","Пуриновый обмен и подвижность суставов","Комплекс для поддержки пуринового обмена и подвижности суставов при регулярных нагрузках.","Пуриновый обмен|Подвижность суставов|Курсовой приём",2600,0,"","hp/8n/DirectLine_bottle_.zugqtgf7v4ypo1vj.jpg"],
-[24,"ВеноБаланс","Нутрицевтика","Одно решение для лёгкости движения","Растительный комплекс для ощущения лёгкости в ногах и поддержки тонуса вен.","Лёгкость в ногах|Тонус вен|Растительный состав",3490,0,"","3f/tu/DirectLine_bottle_.xpsftdj0dwa5.jpg"],
-[25,"ГепаАрт","Нутрицевтика","Поддержка печени и баланс холестерина","Комплекс для поддержки печени и нормального обмена холестерина.","Поддержка печени|Обмен холестерина|Растительные экстракты",3430,0,"","j8/ds/DirectLine_bottle_.fu4ab2d5ja7e3pr9j0qrbu.jpg"],
-[26,"Урсус","Нутрицевтика","Защита почек и мочеполовой системы","Комплекс для поддержки почек и мочевыделительной системы.","Почки|Мочевыделительная система|Курсовой приём",2850,0,"","2d/zy/DirectLine_bottle_.tl9nm5w5jvs72cv.jpg"],
-[27,"ГепаИн-Т","Нутрицевтика","Поддержка печени и желчного пузыря","Поддержка печени и желчного пузыря, участие в нормальном переваривании жиров.","Печень и желчный|Пищеварение жиров|Курсовой приём",3250,0,"","er/ln/CellElixir_bottle_-.uq7rlg8oh0392sp.jpg"],
-[28,"СеллГард","Иммунитет","Поддержка иммунитета","Комплекс для поддержки иммунной системы в сезон нагрузок и простуд.","Иммунитет|Сезонная поддержка|Курсовой приём",3740,0,"","nb/t2/3Dgard_bottle_.8kwzfq.jpg"],
-[29,"КандиДел","Нутрицевтика","Противогрибковый комплекс","Растительный комплекс для поддержки баланса микрофлоры и комфортного пищеварения.","Баланс микрофлоры|Растительный комплекс|Курсовой приём",3260,0,"","hn/x1/3Dgard_bottle_.wscobplfgwgo11xdqrwmkoaob.jpg"],
-[30,"ОктоМагний + XBi-A","Нутрицевтика","8 видов магния для спокойствия и гармонии","Восемь форм магния с комплексом XBi-A для нервной системы, сна и нормальной работы мышц.","8 форм магния|XBi-A|Сон и спокойствие",2890,0,"","ei/qu/XBi-A_bottle_.azovjbzhvc.jpg"],
-[31,"Окулайз + XBi-A","Нутрицевтика","Поддержка зрения","Комплекс для поддержки зрения при работе с экранами и повышенных зрительных нагрузках.","Для зрения|Работа с экранами|XBi-A",3850,0,"","fs/ii/XBi-A_bottle_.m2hs30kqfrwjdpyqo6jcpwb5bm.jpg"],
-[32,"ФерБуст + XBi-A","Нутрицевтика","Железо 4:0. Максимальная энергия","Четыре источника железа с повышенной биодоступностью для поддержки энергии и нормального кроветворения.","4 формы железа|XBi-A|Энергия и тонус",1930,0,"","07/8j/XBi-A_bottle_.95722.jpg"],
-[33,"ПараДетокс + XBi-A","Нутрицевтика","Растительный противопаразитарный комплекс","Растительный комплекс для курсовой поддержки организма и комфортного пищеварения.","Растительный состав|Курсовой приём|XBi-A",2590,0,"","ib/0e/XBi-A_bottle_.v4943eq305jiadur3gexzup92.jpg"],
-[34,"Кошачий коготь + XBi-A","Нутрицевтика","Экстракт кошачьего когтя","Экстракт кошачьего когтя (Uncaria tomentosa) для поддержки иммунного ответа организма.","Uncaria tomentosa|Иммунитет|XBi-A",2830,0,"","rh/d3/XBi-A_bottle_.hfwktkr5sqop.jpg"],
-[35,"DIM & ИНДОЛ + XBi-A","Нутрицевтика","Поддержка гормонального баланса","DIM и индол-3-карбинол для поддержки гормонального баланса у мужчин и женщин.","DIM + I3C|Гормональный баланс|XBi-A",3380,0,"","uk/f2/XBi-A_bottle_.szv8rh4c3jk.jpg"],
-[36,"Спирулина & Хлорелла + XBi-A","Суперфуд","Источник белка и аминокислот","Спирулина и хлорелла — источник растительного белка, аминокислот и природных пигментов.","Растительный белок|Спирулина + хлорелла|Суперфуд",1490,0,"","l6/pw/XBi-A_bottle_.ikyfaen7quv77c8e58iluf0bt.jpg"],
-[37,"Фукоидан Иммун + XBi-A","Иммунитет","Поддержка иммунитета","Фукоидан из бурых водорослей для поддержки иммунного ответа в сезон нагрузок.","Фукоидан|Бурые водоросли|Иммунитет",3830,0,"","0u/qf/XBi-A_bottle_.j688tn53vqqbbuxw4jrwr.jpg"],
-[38,"АйКьюМи Кидиз","Детям","Детский комплекс со вкусом малины","Детский витаминно-минеральный комплекс со вкусом малины. Формат, который дети принимают охотно.","Вкус малины|Витамины и минералы|Для детей",1650,0,"","fz/ae/Kidyz_bottle_.49f6rglz5ujv587aiy9ad.jpg"],
-[39,"Иммун Кидиз Плюс","Детям","Детский комплекс с Омега-3","Детский комплекс с повышенным содержанием Омега-3 для поддержки иммунитета и развития.","Омега-3|Иммунитет|Детский формат",1680,0,"","9l/ul/KidYz_bottle_Imune.zr2vnszj68inxyg.jpg"],
-[40,"Детокс-Z","Детокс","Растительный гемосорбент на основе зостеры","Растительный сорбент на основе зостеры для мягкой поддержки естественных процессов очищения.","Зостера|Мягкое очищение|Растительный сорбент",2830,0,"","qg/yv/IMG_1781.mzhjszyrqsxolbmb30cavt.jpeg"],
-[41,"pH Баланс","Нутрицевтика","Нормализация pH баланса","Минеральный комплекс для поддержки кислотно-щелочного баланса рациона.","pH баланс|Минеральный профиль|Курсовой приём",2800,0,"","uf/fj/TrueAqua_box_PH.h0qgrb21i4j.jpg"],
-[42,"Иммун Селл","Иммунитет","Поддержка иммунитета","Комплекс для поддержки иммунитета в сезон повышенной заболеваемости.","Иммунитет|Сезонная поддержка|Курсовой приём",2860,0,"","q1/t4/TrueAqua_box_.m6cqhe0br7aky7oou.jpg"],
-[43,"СорбиоДетокс Селл","Детокс","Детоксикация и сорбенты","Сорбент и детокс-комплекс для поддержки естественных процессов очищения организма.","Сорбент|Детокс-поддержка|Курсовой приём",3060,0,"","13/n3/TrueAqua_box_.5uloaqu0wii6br95s3c9c.jpg"],
-[44,"АльфаМайнд","Антистресс","Антистресс и поддержка нервной системы","Комплекс для спокойствия и устойчивости к стрессовым нагрузкам.","Антистресс|Нервная система|Курсовой приём",3060,0,"","y5/14/TrueAqua_box_.jclnv.jpg"],
-[45,"Брейниджайзер","Нутрицевтика","Активная работа мозга","Комплекс для поддержки внимания, памяти и активной умственной работы.","Внимание и память|Умственные нагрузки|Курсовой приём",3060,0,"","04/p0/TrueAqua_box_.vvgvrym8u1ffjopz2k.jpg"],
-[46,"IQ-МСТ powder","Нутрицевтика","MCT с пре- и метабиотиками","MCT-порошок с пре- и метабиотиками. Добавляется в напитки для энергии и поддержки микробиома.","MCT|Пре- и метабиотики|В напитки",3150,0,"","bo/4c/KETO_bottle_IQ_.j34m6jp285m0dngf5was.jpg"],
-[47,"Слим МСТ","Контроль веса","Митохондриальный подход к похудению","MCT-комплекс для поддержки энергетического обмена и комфортного снижения веса.","MCT|Энергия из жиров|Контроль веса",2490,0,"","es/rp/_bottle_1.rb11tbxff8j1.jpg"],
-[48,"Слим Альфа Шейк шоколадный капучино","Контроль веса","Комфортное похудение и сохранение мышц","Белковый коктейль со вкусом шоколадного капучино. Помогает добирать белок и сохранять мышцы при снижении веса.","Белковый коктейль|Шоколадный капучино|Сохранение мышц",2830,0,"","7c/5p/_pack_.alz20ouia9vtw.jpg"],
-[49,"Слим Альфа Шейк ванильное мороженое","Контроль веса","Комфортное похудение и сохранение мышц","Белковый коктейль со вкусом ванильного мороженого. Мягкий вкус и сытность между приёмами пищи.","Белковый коктейль|Ванильное мороженое|Сытность",2690,0,"","ev/kg/_pack_2_.ienouup.jpg"],
-[50,"Индиго. Синий травяной чай","Чаи","Селективный чай с Phytolin™","Синий травяной чай с фитокомплексом Phytolin™. Яркий цвет и спокойный вечерний ритуал.","Синий чай|Phytolin™|Вечерний ритуал",990,0,"","4p/zz/55teart_box__.3s7hkfeg830z6qdl.jpg"],
-[51,"Энергия. Черный чай","Чаи","Листовой чай с Phytolin™","Листовой чёрный чай с Phytolin™ для бодрого начала дня.","Чёрный листовой|Phytolin™|Бодрость",750,0,"","3n/z8/tea___4_site.4dqkmr.png"],
-[52,"Энергия. Зеленый чай","Чаи","Листовой чай с Phytolin™","Листовой зелёный чай с Phytolin™ — мягкая бодрость без резкости.","Зелёный листовой|Phytolin™|Мягкая бодрость",750,0,"","vy/gi/tea___4_site.cwogp8s6480ioskia.png"],
-[53,"Пищеварение. Травяной чай","Чаи","Листовой чай с Phytolin™","Травяной купаж с Phytolin™ для комфортного пищеварения после еды.","Травяной купаж|После еды|Phytolin™",750,0,"","gu/fy/tea__4_site.mdw15r78mjoz72j4f7dx.png"],
-[54,"Стройность. Травяной + зеленый чай","Чаи","Листовой чай с Phytolin™","Травяной и зелёный чай с Phytolin™ в поддержку рациона и контроля веса.","Травяной + зелёный|Контроль веса|Phytolin™",750,0,"","jr/uv/tea__4_site.6sborit90q6gx.png"],
-[55,"Антистресс. Травяной + зеленый чай","Чаи","Листовой чай с Phytolin™","Травяной и зелёный чай с Phytolin™ для спокойного вечера и снижения напряжения.","Травяной + зелёный|Спокойствие|Phytolin™",750,0,"","q2/bd/tea__4_site.j6hwf8g7p5r7yrcyc80pfpi.png"],
-[56,"Глубокий сон. Травяной чай","Чаи","Листовой чай с Phytolin™","Травяной чай с Phytolin™ для вечернего расслабления и подготовки ко сну.","Вечерний купаж|Подготовка ко сну|Phytolin™",750,0,"","18/ab/tea___4_site.pbfi2.png"],
-[57,"Вита-Леденцы Антистресс","Леденцы","Леденцы для спокойствия и концентрации","Натуральные леденцы для спокойствия и концентрации. Удобный формат в дорогу, на работу и в сумку.","Натуральный состав|В дорогу|Спокойствие",340,0,"","id/cd/_box_.ilc7cujegp2vpmkcnqeh8hd.jpg"],
-[58,"Крем Skin Elixir для сухой кожи","Уход за телом","Уход за телом, 150 мл","Крем в тубе для сухой кожи тела. Питает и смягчает, быстро впитывается без липкости.","150 мл|Для сухой кожи|Быстро впитывается",1600,0,"","yg/jg/Tube_SKIN_ELIXIR_150ml.vo50979kjehz41ebyz.jpg"],
-[59,"Антивозрастной крем-эксперт «Ключ Красоты»","Уход за лицом","Anti-age уход для чувствительной кожи","Антивозрастной крем для чувствительной кожи. Мягкий уход с акцентом на увлажнение и комфорт.","Anti-age|Чувствительная кожа|Увлажнение",3590,0,"","oh/j2/_boxflakon_mirror_2000x2000px1.adf3d2nzzsfdyhhgwb2njg9ejp.jpg"],
-[60,"Мультигель Бустер для лица","Уход за лицом","Регенерация кожи и антивозрастной эффект","Мультигель-бустер для лица с лёгкой гелевой текстурой. Увлажняет и поддерживает восстановление кожного барьера.","Гелевая текстура|Увлажнение|Барьер кожи",4300,0,"","z6/fp/_box_2026.67y3demvt4rvx9cgaefo51qms.jpg"],
-[61,"Сыворотка Экспресс Ботокс Эффект","Уход за лицом","Мгновенный эффект без инъекций","Сыворотка с эффектом моментального выравнивания рельефа кожи. Косметический уход без инъекций.","Экспресс-эффект|Выравнивание рельефа|Без инъекций",4950,0,"","f7/vr/BeautyKey_box_2.btk185mer3f8q.jpg"],
-[62,"Антивозрастной СС-крем с UV-защитой","Уход за лицом","Уход, защита и макияж в одном флаконе","СС-крем с UV-защитой: уход, выравнивание тона и защита в одном флаконе.","UV-защита|Выравнивание тона|Уход + макияж",2780,0,"","w9/uh/BeautyKey_box_CC.dunpiqlzq00ve1jj1q8mj.jpg"],
-[63,"Антивозрастной ВВ-крем с UV-защитой","Уход за лицом","Уход, защита и макияж в одном флаконе","ВВ-крем с UV-защитой. Лёгкое покрытие и уход на каждый день.","UV-защита|Лёгкое покрытие|На каждый день",2780,0,"","7h/pg/BeautyKey_box_BB.kc2ovooniozgvba01134.jpg"],
-[64,"Зубная паста True Paste","Гигиена","Восстанавливающий комплекс с гидроксиапатитом","Восстанавливающая зубная паста с гидроксиапатитом — для эмали и снижения чувствительности.","Гидроксиапатит|Для эмали|Ежедневный уход",1250,0,"","v2/do/_tube_TruePaste.i3rb2jvhxrzag5bnha4lq.jpg"],
-[65,"Гель для ног ВеноБаланс","Уход за телом","Лёгкость и комфорт для ног","Гель для ног с охлаждающим эффектом. Возвращает ощущение лёгкости после дня на ногах.","Охлаждающий эффект|Лёгкость в ногах|После нагрузок",980,0,"","qy/z8/_tube_2.7rv27glq1mz.jpg"],
-[66,"3Д-Матрикс гель","Уход за телом","Гель для суставов","Гель локального действия для суставов. Дополняет приём коллагеновых комплексов изнутри.","Локально на суставы|Гелевая текстура|Пара к 3Д-Матрикс",980,0,"","qt/sk/_tube_32.m3c4d511atppswxj.jpg"],
-[67,"Твердый шампунь 2PHC","Уход за волосами","Активатор роста и восстановления волос","Твёрдый шампунь с бипептидным комплексом для роста и восстановления волос. Экономичный расход.","Твёрдый формат|Бипептидный комплекс|Экономичный расход",850,0,"","sj/cf/__box-old_ru.wzsrfad6hjyt3zqvxd6.jpg"],
-[68,"Браслет «6 elements Titanband»","Аксессуары","Золотой цвет, ширина 15 мм","Браслет золотистого цвета шириной 15 мм из линейки 6 elements. Аксессуар на каждый день.","Ширина 15 мм|Золотистый цвет|6 elements",10800,0,"","qn/9z/____2000px_1.6z3e9.jpg"],
-[70,"SG-Sticker с силиконовым покрытием","Аксессуары","Стикер для мобильного телефона","Стикер с силиконовым защитным покрытием для мобильного телефона. Тонкий и незаметный на корпусе.","Силиконовое покрытие|Для телефона|Тонкий",1520,0,"","nb/wf/69e0c0f3d4abb.8cs26dmoc5ke4x0dhpau.jpg"],
-[71,"Бутылка-шейкер с ионами + 2 ремешка","Аксессуары","Для воды, коктейлей и напитков","Бутылка-шейкер с двумя сменными ремешками. Для воды, коктейлей и напитков на ходу.","2 ремешка|Для коктейлей|На ходу",2290,0,"","qg/hp/__2.4m7zgujyvr1hascif44i0.jpg"],
-[72,"Бутылка-шейкер с позитивными словами","Аксессуары","Для воды, коктейлей и напитков","Бутылка-шейкер с мотивирующими надписями. Напоминает пить воду в течение дня.","Мотивирующие надписи|Для воды|Питьевой режим",1550,0,"","xz/6s/69e0bfc521a84.7g49qhilh4l64wf3y4hel283rtw9.jpg"],
-[73,"Сумка из спанбонда Agenyz","Аксессуары","Удобный аксессуар","Лёгкая сумка из спанбонда с логотипом. Удобно носить покупки и готовые наборы.","Спанбонд|Лёгкая|Для покупок",120,0,"","8o/0b/IMG_4854.7v1jwwi40n1dvypy4.png"],
-[74,"Буклет по корейской косметике (10 шт.)","Полиграфия","Комплект информационных буклетов","Комплект из 10 буклетов по корейской косметике. Удобно для консультаций и знакомства с линейкой.","10 штук|По косметике|Для консультаций",100,0,"","aw/zr/trifold_cosmetis_mockup_4_site_x10.svxdch7e9.png"],
-[75,"Буклет 5,5 teArt (10 шт.)","Полиграфия","Комплект информационных буклетов","Комплект из 10 буклетов по чайной линейке 5,5 teArt.","10 штук|По чаям|Для консультаций",200,0,"","8b/m5/trifold_tea_mockup_4_site.4szcm6.png"],
-[76,"Набор «Шоколад IQ-Шок» (3 шт.)","Выгодный набор","Интеллектуальный шоколад","Три плитки интеллектуального шоколада. Вкусный формат поддержки концентрации и настроения.","3 плитки|Выгода 620 ₽|Перекус",2350,2970,"2027-01-01","jl/55/iq-3.4hku3vadm4l29o.jpg"],
-[77,"Осенний Буст: Концентрация и память","Сезонный набор","Сезонный набор для поддержки мозга","Сезонный набор для памяти и внимания в период интенсивных умственных нагрузок.","Память и внимание|Сезонная выгода|Готовая схема",3460,4080,"","bb/lz/6a8c552ca0876.94iqwg84h0ifr5xon6lz2sxb8o38.jpg"],
-[78,"Осенний Буст: Энергия","Сезонный набор","Сезонный набор для поддержания тонуса","Сезонный набор для тонуса и работоспособности в тёмное время года.","Тонус|Сезонная выгода|Готовая схема",3460,4080,"","lm/ui/6a8c56552892e.afe7jwksqzt0i.jpg"],
-[79,"Набор «Вита леденцы Энерджи»","Выгодный набор","Набор леденцов для энергии","Набор леденцов для бодрости. Удобно держать под рукой в течение дня.","Набор леденцов|Бодрость|В дорогу",940,1020,"","64/t1/11009-1.huysnn3tclgn5fz4cps.jpg"],
-[80,"Набор «БЫСТРЫЙ СТАРТ 1 Pro»","Программа","Быть в ресурсе. Просто.","Стартовый комплекс для знакомства с продукцией: базовые нутрицевтики и напитки в одной схеме.","Стартовый набор|Базовые продукты|Выгода 3 080 ₽",31910,34990,"","wu/9y/1PRO.dfg0e.jpg"],
-[81,"Набор приправ AlfaChef с банками","Кухня","Натуральная приправа для здоровой кухни","Натуральные приправы AlfaChef с банками. Для вкусной и осознанной кухни без лишних добавок.","Натуральные приправы|Банки в комплекте|Для кухни",1780,0,"","ax/5p/set_4xSpices_ed.3ms613pnzzpffadylcy.jpg"],
-[82,"Набор «БЫСТРЫЙ СТАРТ 2 Pro»","Программа","Комплексный путь к энергии и балансу","Расширенный стартовый комплекс для энергии и баланса. Больше продуктов и шире охват задач.","Расширенный набор|Энергия и баланс|Выгода 2 750 ₽",31970,34720,"","w0/e1/2PRO.yv2jr8gh90.jpg"],
-[83,"Набор РЕ:СТАРТ","Программа","5 шагов к обновлению","Пятишаговая программа обновления: очищение, поддержка и восстановление в понятной последовательности.","5 шагов|Очищение + поддержка|Выгода 2 910 ₽",11680,14590,"","25/wx/694e4503d5714.mkw1out2brgwpwf91.jpg"],
-[84,"Программа «Поддержка иммунитета»","Программа","Иммунитет — ваш щит против болезней","Комплексная схема для поддержки иммунной системы в сезон нагрузок и простуд.","Иммунитет|Готовая схема|Выгода 1 640 ₽",14180,15820,"","7b/ed/Banners_Agenyz_20002000_Immunity.24je1ypyyrh.jpg"],
-[85,"Программа «Поддержка комфортного пищеварения»","Программа","Пищеварение работает как часы","Схема для комфортного пищеварения: поддержка микробиома, печени и ферментной функции.","Пищеварение|Микробиом|Выгода 1 660 ₽",13480,15140,"","87/yx/Banners_Agenyz_20002000_Gastro.qw0e44.jpg"],
-[86,"Набор приправ AlfaChef с банками + Ка-соль","Кухня","Приправа и соль с минералами","Приправы AlfaChef с банками и Ка-соль с минеральным комплексом. Полный набор для осознанной кухни.","Приправы + Ка-соль|Банки|Выгода 100 ₽",2500,2600,"","uy/29/set_sp_salt_clear2.z3efdb.png"],
-[87,"МетаФудБиом Гранат","Нутрицевтика","Метабиотик для микробиома","Метабиотик нового поколения со вкусом граната для поддержки микробиома кишечника.","Метабиотик|Вкус граната|Микробиом",2680,0,"","gp/kd/CellElixir_bottle_.o4ji0bkcb6dn.jpg"],
-[88,"СустаХелп","Нутрицевтика","Комфорт движения при нагрузках","Комплекс для комфорта движения и поддержки суставов при физических нагрузках.","Комфорт движения|При нагрузках|Курсовой приём",3780,0,"","mc/70/CellElixir_bottle_.1pkjg.jpg"],
-[89,"ГепаИнт","Нутрицевтика","Поддержка пищеварения","Комплекс для поддержки пищеварения и комфортной работы ЖКТ.","Пищеварение|ЖКТ|Курсовой приём",2780,0,"","hx/4o/CellElixir_bottle_.ypqrlx9f2sfqt68ilpi2u78.jpg"],
-[90,"ИнфлаДел","Нутрицевтика","Противовоспалительный комплекс","Комплекс противовоспалительного профиля для поддержки организма при повышенных нагрузках.","Профиль комплекса|При нагрузках|Курсовой приём",3740,0,"","u5/xm/3Dgard_bottle_.2d24ci.jpg"],
-[91,"Витамин С & Цинк + XBi-A","Иммунитет","Профилактика вирусов и простуд","Витамин C и цинк с комплексом XBi-A для поддержки иммунитета в сезон простуд.","Витамин C|Цинк|XBi-A",2350,0,"","qq/vr/XBI-A_bottle_.ttwmi67xqo.jpg"],
-[92,"Вита Кидиз","Детям","Витаминно-минеральный комплекс для детей","Детский витаминно-минеральный комплекс для ежедневной поддержки рациона.","Для детей|Витамины и минералы|Ежедневно",2170,0,"","cg/4m/Kidyz_bottle_.idlldv7vrqzpl14d4vpbfxeu4.jpg"],
-[93,"Черное Золото","Напитки","Горячий напиток из чаги, имбиря и лимона","Горячий напиток из чаги, имбиря и лимона. Согревающий ритуал в холодный день.","Чага + имбирь + лимон|Горячий напиток|Согревающий",1460,0,"","2t/8z/_bottle__.sec522y7lp6l.jpg"],
-[94,"iQ-ШОК","Напитки","Интеллектуальный шоколад","Интеллектуальный шоколад — вкусный формат поддержки концентрации и настроения.","Шоколад|Для концентрации|Перекус",990,0,"","m6/93/Keto_box_IQ_2.3n5u7o4k.jpg"],
-[95,"Вита-Леденцы для горла","Леденцы","От боли и першения, местный иммунитет","Леденцы для комфорта в горле и поддержки местного иммунитета. Удобно носить с собой.","Для горла|Местный иммунитет|В дорогу",340,0,"","my/uo/_box_.8v5jd6xdkto53nlbl9pw.jpg"],
-[96,"Ка-соль","Кухня","Соль с Аквамином и минералами","Соль с Аквамином и калиево-минеральным комплексом. Осознанная замена обычной соли на кухне.","Аквамин|Калий и минералы|Замена соли",820,0,"","39/uw/_pack_-1.ba3qcukl.jpg"],
-[97,"Фартук AlfaChef","Кухня","Готовьте с удовольствием и стилем","Фартук AlfaChef для комфортной готовки. Практичный аксессуар для кухни.","Для кухни|Практичный|AlfaChef",1300,0,"","ag/4t/apron_with_line_light.tzlfiz22hhkpko18z6w3ezf.jpg"],
-[98,"Каталог продукции Agenyz 2026","Полиграфия","Бумажный каталог всей продукции","Печатный каталог всей продукции Agenyz на 2026 год. Удобно для офлайн-знакомства и консультаций.","Печатный|2026 год|Вся линейка",280,0,"","fl/qa/_book_2026.zokph1q4flgrv.jpg"]
-];
-const products=RAW.map(r=>({id:r[0],name:r[1],tag:r[2],desc:r[3],about:r[4],points:r[5].split("|"),price:r[6],oldPrice:r[7],promoUntil:r[8],image:r[9]?IMG+r[9]:"",isNew:r[0]>=99}));
-const SUPPLEMENT_TAGS=new Set(["Промонабор","Программа","Сезонный набор","Выгодный набор","Акция","Нутрицевтика","Иммунитет","Детокс","Антистресс","Контроль веса","Детям","Суперфуд","Красота и суставы","Леденцы","Напитки","Чаи"]);
-
-const nd=new Date();
-const todayStr=nd.getFullYear()+"-"+String(nd.getMonth()+1).padStart(2,"0")+"-"+String(nd.getDate()).padStart(2,"0");
-const activeProducts=products.filter(p=>!p.promoUntil||p.promoUntil>=todayStr);
-const activeIds=new Set(activeProducts.map(p=>p.id));
-let cart=[];
-try{cart=JSON.parse(localStorage.getItem("agenyz_cart")||"[]").filter(i=>activeIds.has(i.id))}catch(e){cart=[]}
-try{localStorage.setItem("agenyz_cart",JSON.stringify(cart))}catch(e){}
-
-const TAG_COUNTS=(function(){
-  const m=new Map();
-  activeProducts.forEach(p=>m.set(p.tag,(m.get(p.tag)||0)+1));
-  return Array.from(m.entries()).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ru"));
-})();
-const TAG_SET=new Set(TAG_COUNTS.map(t=>t[0]));
-let filterTag="all",sortMode="default";
-try{
-  const v=JSON.parse(localStorage.getItem(ANALYTICS_CONFIG.VIEW_KEY)||"{}");
-  if(v.tag&&(v.tag==="all"||TAG_SET.has(v.tag)))filterTag=v.tag;
-  if(["default","price-asc","price-desc","discount","name"].indexOf(v.sort)>-1)sortMode=v.sort;
-}catch(e){}
-function saveView(){try{localStorage.setItem(ANALYTICS_CONFIG.VIEW_KEY,JSON.stringify({tag:filterTag,sort:sortMode}))}catch(e){}}
-
-/* ===== Аналитика ===== */
-const Analytics=(function(){
-  const cfg=ANALYTICS_CONFIG;
-  let enabled=false,started=false,sent=false,geo=null,observer=null;
-  const sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"s"+Date.now()+Math.random().toString(16).slice(2);
-  const t0=Date.now(),viewed=new Map(),added=new Map(),opened=new Map(),searches=[],dwell=new Map(),filters=[];
-  let checkoutFlag=false;
-  function loadMetrika(id){
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
-      for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
-      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id="+id,"ym");
-    ym(id,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
-  }
-  function goal(n,p){if(!enabled||!(cfg.METRIKA_ID>0)||!window.ym)return;try{ym(cfg.METRIKA_ID,"reachGoal",n,p||{})}catch(e){}}
-  function ecom(a,p,q){
-    if(!enabled||!(cfg.METRIKA_ID>0))return;
-    window.dataLayer=window.dataLayer||[];
-    const it={id:String(p.id),name:p.name,price:p.price};if(q)it.quantity=q;
-    const pl={ecommerce:{currencyCode:"RUB"}};pl.ecommerce[a]={products:[it]};window.dataLayer.push(pl);
-  }
-  async function fetchGeo(){
-    try{const c=sessionStorage.getItem("agenyz_geo");if(c){geo=JSON.parse(c);return}}catch(e){}
-    for(const u of cfg.GEO_APIS){
-      try{
-        const ct=new AbortController(),tm=setTimeout(()=>ct.abort(),3500);
-        const r=await fetch(u,{signal:ct.signal});clearTimeout(tm);const j=await r.json();
-        if(j&&(j.country||j.country_name)){geo={country:j.country||j.country_name||"",city:j.city||"",region:j.region||"",cc:j.country_code||""};try{sessionStorage.setItem("agenyz_geo",JSON.stringify(geo))}catch(e){}return}
-      }catch(e){}
-    }
-  }
-  function buffer(pl){try{const a=JSON.parse(localStorage.getItem(cfg.LOCAL_BUFFER_KEY)||"[]");a.push(pl);localStorage.setItem(cfg.LOCAL_BUFFER_KEY,JSON.stringify(a.slice(-100)))}catch(e){}}
-  function post(pl){
-    buffer(pl);const ep=endpoint();if(!ep)return;
-    const b=JSON.stringify(pl);
-    try{if(navigator.sendBeacon&&navigator.sendBeacon(ep,new Blob([b],{type:"text/plain;charset=UTF-8"})))return}catch(e){}
-    try{fetch(ep,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"},body:b})}catch(e){}
-  }
-  function payload(){
-    const ps=new URLSearchParams(location.search),utm={};
-    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{const v=ps.get(k);if(v)utm[k]=v});
-    return{type:"session",site:location.hostname,page:location.pathname,sid,ts:Date.now(),duration_sec:Math.round((Date.now()-t0)/1000),geo,referrer:document.referrer||"",utm,screen:screen.width+"x"+screen.height,lang:navigator.language||"",products_viewed:Array.from(viewed.values()),products_opened:Array.from(opened.values()),products_added:Array.from(added.values()),searches:searches.slice(-20),filters:filters.slice(-20),checkout:checkoutFlag,cart_items:cart.reduce((s,i)=>s+i.qty,0),cart_total:cart.reduce((s,i)=>s+i.price*i.qty,0)};
-  }
-  function flush(f){if(!enabled||(sent&&!f))return;sent=true;post(payload())}
-  function view(p){if(!enabled||viewed.has(p.id))return;viewed.set(p.id,{id:p.id,name:p.name,price:p.price});goal("product_view",{product_id:p.id,product_name:p.name,product_price:p.price});ecom("detail",p)}
-  function observeCards(){
-    if(!enabled||!("IntersectionObserver" in window))return;
-    if(observer)observer.disconnect();dwell.forEach(t=>clearTimeout(t));dwell.clear();
-    observer=new IntersectionObserver(es=>{es.forEach(en=>{
-      const id=Number(en.target.dataset.id);
-      if(en.isIntersecting&&en.intersectionRatio>=.5){
-        if(!dwell.has(id))dwell.set(id,setTimeout(()=>{const p=activeProducts.find(x=>x.id===id);if(p)view(p);dwell.delete(id)},1000));
-      }else{const t=dwell.get(id);if(t){clearTimeout(t);dwell.delete(id)}}
-    })},{threshold:[0,.5,1]});
-    document.querySelectorAll(".card[data-id]").forEach(el=>observer.observe(el));
-  }
-  return{
-    start(){if(started)return;started=true;enabled=true;if(cfg.METRIKA_ID>0)loadMetrika(cfg.METRIKA_ID);fetchGeo();
-      document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush(false)});
-      window.addEventListener("pagehide",()=>flush(false));observeCards();goal("session_start")},
-    observeCards,view,
-    detail(p){if(!enabled)return;opened.set(p.id,{id:p.id,name:p.name,price:p.price});view(p);goal("product_detail_open",{product_id:p.id,product_name:p.name,product_tag:p.tag})},
-    add(p,q){if(!enabled)return;const pr=added.get(p.id)||{id:p.id,name:p.name,price:p.price,qty:0};pr.qty+=q;added.set(p.id,pr);goal("add_to_cart",{product_id:p.id,product_name:p.name,product_price:p.price,quantity:q});ecom("add",p,q)},
-    remove(p,q){if(!enabled)return;goal("remove_from_cart",{product_id:p.id,product_name:p.name,quantity:q});ecom("remove",p,q||1)},
-    cartOpen(){goal("cart_open")},
-    search(t){if(!enabled||t.length<2)return;if(searches[searches.length-1]!==t)searches.push(t.slice(0,80));goal("search",{query:t.slice(0,80)})},
-    filter(tag,sort){if(!enabled)return;filters.push({tag:tag,sort:sort});goal("catalog_filter",{category:tag,sort:sort})},
-    question(p){goal("product_question",{product_id:p.id,product_name:p.name})},
-    sync(state,count){goal("catalog_sync_view",{sync_state:state,changes_count:count||0})},
-    syncRun(){goal("catalog_sync_manual")},
-    checkout(){if(!enabled)return;checkoutFlag=true;goal("whatsapp_order",{order_total:cart.reduce((s,i)=>s+i.price*i.qty,0),order_items:cart.reduce((s,i)=>s+i.qty,0)});flush(true)},
-    flush
-  };
-})();
-
-/* ===== Сверка состава каталога ===== */
-const Sync=(function(){
-  const cfg=ANALYTICS_CONFIG;
-  let status=null,state="idle",busy=false;
-  const norm=s=>String(s||"").toLowerCase().replace(/[«»"'\.,()\-+]/g," ").replace(/\s+/g," ").trim();
-  function loadCache(){try{const c=JSON.parse(localStorage.getItem(cfg.SYNC_CACHE_KEY)||"null");if(c&&c.checkedAt){status=c;return true}}catch(e){}return false}
-  function saveCache(){try{localStorage.setItem(cfg.SYNC_CACHE_KEY,JSON.stringify(status))}catch(e){}}
-  function jsonp(action,ms){
-    return new Promise((res,rej)=>{
-      const ep=endpoint();if(!ep){rej(new Error("no endpoint"));return}
-      const cb="agenyzSync"+Date.now()+Math.floor(Math.random()*1e4);
-      const s=document.createElement("script");
-      const t=setTimeout(()=>{done();rej(new Error("timeout"))},ms||20000);
-      function done(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()}
-      window[cb]=d=>{done();res(d)};
-      s.onerror=()=>{done();rej(new Error("network"))};
-      s.src=ep+(ep.indexOf("?")>-1?"&":"?")+"action="+action+"&callback="+cb;
-      document.head.appendChild(s);
-    });
-  }
-  function totalCount(s){if(!s||!s.changes)return 0;const c=s.changes;return (c.added||[]).length+(c.removed||[]).length+(c.up||[]).length+(c.down||[]).length}
-  function paint(){
-    const chip=document.getElementById("syncChip"),label=document.getElementById("syncLabel"),num=document.getElementById("syncNum");
-    chip.dataset.state=state;
-    const n=totalCount(status);
-    if(state==="loading"){label.textContent="Сверяем…";num.hidden=true}
-    else if(state==="error"){label.textContent="Проверка недоступна";num.hidden=true}
-    else if(state==="changes"){label.textContent="Изменения";num.hidden=false;num.textContent=n}
-    else if(state==="ok"){label.textContent="Сверено";num.hidden=true}
-    else{label.textContent=activeProducts.length+" позиций";num.hidden=true}
-    chip.title=state==="idle"?"Автопроверка включится после подключения скрипта сверки":"Последняя сверка: "+(status&&status.checkedAt?new Date(status.checkedAt).toLocaleString("ru-RU"):"—");
-  }
-  function apply(s){
-    status=s;saveCache();
-    state=totalCount(s)>0?"changes":"ok";
-    paint();renderProducts(currentFiltered());
-    if(document.getElementById("syncModal").classList.contains("open"))renderPanel();
-  }
-  async function refresh(force){
-    if(!endpoint()){state="idle";paint();return}
-    if(busy)return;
-    if(!force&&loadCache()){
-      state=totalCount(status)>0?"changes":"ok";paint();
-      const age=(Date.now()-new Date(status.checkedAt).getTime())/36e5;
-      if(age<cfg.SYNC_TTL_HOURS)return;
-    }
-    busy=true;state="loading";paint();
-    try{const s=await jsonp("status",20000);if(s&&s.ok)apply(s);else throw new Error("bad")}
-    catch(e){state="error";paint()}
-    finally{busy=false}
-  }
-  async function runNow(){
-    if(!endpoint()){toast("Сначала подключите адрес скрипта ниже");renderPanel();return}
-    if(busy)return;
-    busy=true;state="loading";paint();
-    const btn=document.getElementById("syncRun");btn.disabled=true;btn.textContent="Проверяем оригинал…";
-    document.getElementById("syncBody").innerHTML='<div class="sync-empty">Читаем agenyz.ru/catalog и сравниваем состав с предыдущим снимком. Это занимает до 20 секунд.</div>';
-    Analytics.syncRun();
-    try{const s=await jsonp("check",45000);if(s&&s.ok){apply(s);toast(totalCount(s)>0?("Найдено изменений: "+totalCount(s)):"Состав каталога совпадает")}else throw new Error("bad")}
-    catch(e){state="error";paint();renderPanel();toast("Оригинал недоступен для проверки")}
-    finally{busy=false;btn.disabled=false;btn.textContent="Проверить сейчас"}
-  }
-  function driftFor(p){
-    if(!status||!status.changes)return null;
-    const n=norm(p.name),c=status.changes;
-    const hit=list=>(list||[]).find(x=>{const m=norm(x.name);return m===n||m.indexOf(n)===0||n.indexOf(m)===0});
-    const up=hit(c.up);if(up&&up.to)return{type:"up",to:up.to};
-    const down=hit(c.down);if(down&&down.to)return{type:"down",to:down.to};
-    const gone=hit(c.removed);if(gone)return{type:"gone"};
-    return null;
-  }
-  function findLocal(name){
-    const n=norm(name);
-    return activeProducts.find(p=>{const m=norm(p.name);return m===n||m.indexOf(n)===0||n.indexOf(m)===0})||null;
-  }
-  function rows(list,kind){
-    return list.map(x=>{
-      const local=findLocal(x.name);
-      let right="";
-      if((kind==="up"||kind==="down")&&x.to)right='<em><s>'+money(x.from)+'</s> → <b>'+money(x.to)+'</b></em>';
-      else if(x.price)right='<em>'+money(x.price)+'</em>';
-      const act=local?'<button onclick="jumpTo('+local.id+')">В каталоге</button>':'<button onclick="askAbout(\''+String(x.name).replace(/'/g,"\\'")+'\')">Уточнить</button>';
-      return '<div class="sync-row"><span>'+x.name+'</span>'+right+act+'</div>';
-    }).join("");
-  }
-  function connectBlock(){
-    const ep=endpoint();
-    return '<div class="sync-connect"><label>Адрес скрипта сверки</label>'+
-      '<div class="connect-row"><input id="epInput" type="url" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="'+ep+'">'+
-      '<button onclick="saveEndpoint()">Сохранить</button></div>'+
-      '<p class="connect-hint'+(ep?' ok':'')+'" id="epHint">'+(ep
-        ?'Подключено. Адрес хранится в этом браузере; чтобы индикатор видели все посетители, впишите его в REPORT_URL в коде сайта.'
-        :'Вставьте адрес веб-приложения Google Apps Script, заканчивающийся на /exec — сверка заработает сразу.')+'</p></div>';
-  }
-  function priceNote(){
-    return '<div class="sync-info calm">Автосверка идёт по <b>составу каталога</b>: новые и снятые позиции. Цены оригинал отдаёт только через JavaScript, поэтому они сверяются вручную — последняя проверка цен '+fmtDate(PRICES_VERIFIED)+'.</div>';
-  }
-  function renderPanel(){
-    const body=document.getElementById("syncBody"),sub=document.getElementById("syncSub");
-    const promos=activeProducts.filter(p=>p.promoUntil).sort((a,b)=>a.promoUntil.localeCompare(b.promoUntil));
-    if(!status){
-      sub.textContent="Локальный каталог · автопроверка состава";
-      body.innerHTML=connectBlock()+
-        '<div class="sync-stats"><div class="stat"><b>'+activeProducts.length+'</b><span>позиций у нас</span></div>'+
-        '<div class="stat"><b>'+TAG_COUNTS.length+'</b><span>категорий</span></div>'+
-        '<div class="stat"><b>'+fmtDate(PRICES_VERIFIED)+'</b><span>цены сверены</span></div></div>'+
-        priceNote()+
-        (endpoint()?'<div class="sync-info">Скрипт подключён, но снимок оригинала ещё не создан. Нажмите «Проверить сейчас» — первая проверка создаст точку отсчёта.</div>':'')+
-        (promos.length?'<div class="sync-group"><h3>Ближайшие окончания акций</h3>'+promos.slice(0,6).map(p=>'<div class="sync-row"><span>'+p.name+'</span><em>до '+fmtDate(p.promoUntil)+'</em><button onclick="jumpTo('+p.id+')">В каталоге</button></div>').join("")+'</div>':'');
-      return;
-    }
-    const c=status.changes||{},n=totalCount(status);
-    sub.textContent="Последняя сверка: "+new Date(status.checkedAt).toLocaleString("ru-RU");
-    let html=connectBlock()+'<div class="sync-stats">'+
-      '<div class="stat"><b>'+(status.total||0)+'</b><span>на оригинале</span></div>'+
-      '<div class="stat"><b>'+activeProducts.length+'</b><span>у нас</span></div>'+
-      '<div class="stat"><b>'+n+'</b><span>расхождений</span></div></div>'+priceNote();
-    if(status.error)html+='<div class="sync-info">Последняя попытка проверки завершилась ошибкой: '+String(status.error).slice(0,180)+'</div>';
-    if(status.firstRun)html+='<div class="sync-info">Создан первый снимок каталога. Со следующей проверки здесь появятся изменения.</div>';
-    if(!n&&!status.firstRun)html+='<div class="sync-empty"><b>Состав совпадает</b>Набор позиций на оригинале и у нас одинаковый.</div>';
-    if((c.added||[]).length)html+='<div class="sync-group add"><h3>Новые на оригинале · '+c.added.length+'</h3>'+rows(c.added,"added")+'</div>';
-    if((c.up||[]).length)html+='<div class="sync-group up"><h3>Подорожали · '+c.up.length+'</h3>'+rows(c.up,"up")+'</div>';
-    if((c.down||[]).length)html+='<div class="sync-group down"><h3>Подешевели · '+c.down.length+'</h3>'+rows(c.down,"down")+'</div>';
-    if((c.removed||[]).length)html+='<div class="sync-group del"><h3>Сняты с продажи · '+c.removed.length+'</h3>'+rows(c.removed,"removed")+'</div>';
-    body.innerHTML=html;
-  }
-  return{refresh,runNow,renderPanel,driftFor,paint,getState:()=>state,getCount:()=>totalCount(status)};
-})();
-
-/* ===== UI ===== */
-const grid=document.getElementById("productGrid"),searchInput=document.getElementById("searchInput"),searchClear=document.getElementById("searchClear");
-const chipsBox=document.getElementById("chips"),sortSelect=document.getElementById("sortSelect"),resetBtn=document.getElementById("resetFilters");
-const resultCount=document.getElementById("resultCount"),activeCount=document.getElementById("activeCount"),promoPill=document.getElementById("promoPill"),verifiedPill=document.getElementById("verifiedPill");
-const productModal=document.getElementById("productModal"),cartModal=document.getElementById("cartModal"),syncModal=document.getElementById("syncModal");
-let currentList=activeProducts.slice(),currentIndex=-1,lastFocus=null,prevCartCount=-1;
-
-function money(n){return Number(n||0).toLocaleString("ru-RU")+" "+RUB}
-function fmtDate(iso){const a=iso.split("-");return a[2]+"."+a[1]+"."+a[0].slice(2)}
-function discount(p){return p.oldPrice?Math.round((1-p.price/p.oldPrice)*100):0}
-function fallbackImage(p){return "https://placehold.co/400x300/e0f2f1/00796b?text="+encodeURIComponent(p.name.slice(0,22))}
-function lock(){document.body.style.overflow=(productModal.classList.contains("open")||cartModal.classList.contains("open")||syncModal.classList.contains("open"))?"hidden":""}
-function haystack(p){return (p.name+" "+p.desc+" "+p.about+" "+p.tag+" "+p.points.join(" ")).toLowerCase()}
-function sortList(list){
-  const a=list.slice();
-  if(sortMode==="price-asc")a.sort((x,y)=>x.price-y.price);
-  else if(sortMode==="price-desc")a.sort((x,y)=>y.price-x.price);
-  else if(sortMode==="name")a.sort((x,y)=>x.name.localeCompare(y.name,"ru"));
-  else if(sortMode==="discount")a.sort((x,y)=>discount(y)-discount(x)||x.price-y.price);
-  return a;
-}
-function currentFiltered(){
-  const t=searchInput.value.trim().toLowerCase();
-  let list=activeProducts.filter(p=>filterTag==="all"||p.tag===filterTag);
-  if(t)list=list.filter(p=>haystack(p).includes(t));
-  return sortList(list);
-}
-let toastTimer=null;
-function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
-function saveEndpoint(){
-  const inp=document.getElementById("epInput"),hint=document.getElementById("epHint");
-  const v=(inp.value||"").trim();
-  if(!EP_RE.test(v)){hint.className="connect-hint bad";hint.textContent="Адрес должен начинаться с https://script.google.com/macros/s/ и заканчиваться на /exec";return}
-  try{localStorage.setItem(ANALYTICS_CONFIG.ENDPOINT_KEY,v)}catch(e){}
-  hint.className="connect-hint ok";hint.textContent="Адрес сохранён. Запускаю сверку…";
-  toast("Адрес скрипта сохранён");
-  Sync.refresh(true);
-}
-function renderChips(){
-  const mk=(tag,label,count)=>'<button class="chip" data-tag="'+tag+'" aria-pressed="'+(filterTag===tag)+'">'+label+' <b>'+count+'</b></button>';
-  chipsBox.innerHTML=mk("all","Все",activeProducts.length)+TAG_COUNTS.map(t=>mk(t[0],t[0],t[1])).join("");
-}
-function driftHtml(p){
-  const d=Sync.driftFor(p);if(!d)return "";
-  if(d.type==="up")return '<div class="drift up">▲ На оригинале дороже: '+money(d.to)+'</div>';
-  if(d.type==="down")return '<div class="drift down">▼ На оригинале дешевле: '+money(d.to)+'</div>';
-  return '<div class="drift gone">● На оригинале позиция снята — уточните наличие</div>';
-}
-function renderProducts(list){
-  currentList=list.slice();
-  activeCount.textContent=activeProducts.length+" товаров";
-  verifiedPill.textContent="Цены сверены "+fmtDate(PRICES_VERIFIED);
-  resultCount.textContent="Показано "+list.length+" из "+activeProducts.length;
-  resetBtn.hidden=!(filterTag!=="all"||sortMode!=="default"||searchInput.value.trim().length>0);
-  const promos=activeProducts.filter(p=>p.promoUntil).sort((a,b)=>a.promoUntil.localeCompare(b.promoUntil));
-  promoPill.textContent=promos.length?("Ближайшая акция до "+fmtDate(promos[0].promoUntil)):"Акций с ограничением нет";
-  Array.from(chipsBox.children).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tag===filterTag)));
-  if(!list.length){
-    grid.innerHTML='<div class="no-results"><h3>Ничего не найдено</h3><p>Измените запрос или выберите другую категорию.</p><button class="btn" onclick="resetAll()">Показать весь каталог</button></div>';
-    Analytics.observeCards();return;
-  }
-  grid.innerHTML=list.map((p,i)=>{
-    const s=discount(p);
-    const left=p.promoUntil?'<span class="promo-badge">до '+fmtDate(p.promoUntil)+'</span>':(p.isNew?'<span class="new-badge">новинка</span>':'');
-    return '<article class="card" data-id="'+p.id+'" style="--i:'+Math.min(i,24)+'" tabindex="0" role="button" aria-label="Открыть описание: '+p.name+'">'+
-      '<div class="card-img">'+left+
-      (s?'<span class="sale-badge">−'+s+'%</span>':'')+
-      '<img src="'+(p.image||fallbackImage(p))+'" alt="'+p.name+'" loading="lazy" width="400" height="300" onerror="this.onerror=null;this.src=\''+fallbackImage(p)+'\'">'+
-      '<span class="card-hint">Нажмите, чтобы читать описание</span></div>'+
-      '<div class="card-body"><div class="card-tag">'+p.tag+'</div><h3 class="card-title">'+p.name+'</h3><p class="card-desc">'+p.desc+'</p>'+
-      '<div class="card-price"><span class="price-current">'+money(p.price)+'</span>'+(p.oldPrice?'<span class="price-old">'+money(p.oldPrice)+'</span>':'')+'</div>'+
-      driftHtml(p)+
-      '<div class="card-actions"><button class="btn" onclick="event.stopPropagation();addToCart('+p.id+')">В корзину</button>'+
-      '<button class="btn ghost" onclick="event.stopPropagation();openProduct('+p.id+')">Описание</button></div></div></article>';
-  }).join("");
-  Analytics.observeCards();
-}
-function applyView(){saveView();renderProducts(currentFiltered())}
-function resetAll(){
-  filterTag="all";sortMode="default";sortSelect.value="default";
-  searchInput.value="";searchClear.classList.remove("show");
-  applyView();searchInput.focus();
-}
-function openProduct(id){
-  const i=currentList.findIndex(p=>p.id===id);if(i<0)return;
-  currentIndex=i;lastFocus=document.activeElement;fillProduct(currentList[i]);
-  productModal.classList.add("open");lock();document.getElementById("pmClose").focus();
-}
-function fillProduct(p){
-  const s=discount(p),img=document.getElementById("pmImage");
-  img.src=p.image||fallbackImage(p);img.alt=p.name;img.onerror=function(){this.onerror=null;this.src=fallbackImage(p)};
-  document.getElementById("pmBadges").innerHTML=(p.promoUntil?'<span class="promo-badge">Акция до '+fmtDate(p.promoUntil)+'</span>':(p.isNew?'<span class="new-badge">новинка</span>':''))+(s?'<span class="sale-badge">−'+s+'%</span>':'');
-  document.getElementById("pmTag").textContent=p.tag;
-  document.getElementById("pmTitle").textContent=p.name;
-  document.getElementById("pmTagline").textContent=p.desc;
-  document.getElementById("pmPrice").textContent=money(p.price);
-  const o=document.getElementById("pmOld");o.textContent=p.oldPrice?money(p.oldPrice):"";o.style.display=p.oldPrice?"inline":"none";
-  const sv=document.getElementById("pmSave");
-  if(p.oldPrice){sv.textContent="Выгода "+money(p.oldPrice-p.price);sv.style.display="inline"}else sv.style.display="none";
-  document.getElementById("pmDrift").innerHTML=driftHtml(p);
-  document.getElementById("pmPoints").innerHTML=p.points.map(t=>'<span class="pm-point">'+t+'</span>').join("");
-  document.getElementById("pmAbout").textContent=p.about;
-  document.getElementById("pmNote").textContent=SUPPLEMENT_TAGS.has(p.tag)
-    ?"БАД. Не является лекарственным средством. Перед применением рекомендуется проконсультироваться со специалистом."
-    :"Наличие, состав и условия доставки уточняйте у менеджера.";
-  document.getElementById("pmAdd").onclick=()=>addToCart(p.id,false);
-  const ask=document.getElementById("pmAsk");
-  ask.href="https://wa.me/"+WHATSAPP_PHONE+"?text="+encodeURIComponent("Здравствуйте! Интересует «"+p.name+"» за "+money(p.price)+". Подскажите наличие и детали.");
-  ask.onclick=()=>Analytics.question(p);
-  document.getElementById("pmCounter").textContent=(currentIndex+1)+" / "+currentList.length;
-  Analytics.detail(p);
-}
-function closeProduct(){productModal.classList.remove("open");lock();if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-function stepProduct(d){if(currentIndex<0||!currentList.length)return;currentIndex=(currentIndex+d+currentList.length)%currentList.length;fillProduct(currentList[currentIndex])}
-function openSync(){syncModal.classList.add("open");lock();Sync.renderPanel();Analytics.sync(Sync.getState(),Sync.getCount())}
-function closeSync(){syncModal.classList.remove("open");lock()}
-function runSyncNow(){Sync.runNow()}
-function jumpTo(id){
-  closeSync();const p=activeProducts.find(x=>x.id===id);if(!p)return;
-  if(!currentList.some(x=>x.id===id)){filterTag="all";sortMode="default";sortSelect.value="default";searchInput.value="";searchClear.classList.remove("show");applyView()}
-  openProduct(id);
-}
-function askAbout(name){window.open("https://wa.me/"+WHATSAPP_PHONE+"?text="+encodeURIComponent("Здравствуйте! Подскажите по позиции «"+name+"»: есть ли в наличии и какая цена?"),"_blank","noopener")}
-
-function addToCart(id,openAfter){
-  if(openAfter===undefined)openAfter=true;
-  const p=activeProducts.find(x=>x.id===id);if(!p)return;
-  const it=cart.find(i=>i.id===id);
-  if(it)it.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
-  Analytics.add(p,1);saveCart();
-  if(openAfter)toggleCart(true);else toast("«"+p.name+"» — в корзине");
-}
-function changeQty(id,d){
-  const it=cart.find(i=>i.id===id);if(!it)return;
-  const p=activeProducts.find(x=>x.id===id);
-  if(d>0){it.qty++;if(p)Analytics.add(p,1)}else{it.qty--;if(p)Analytics.remove(p,1);if(it.qty<=0)cart=cart.filter(i=>i.id!==id)}
-  saveCart();
-}
-function removeFromCart(id){
-  const it=cart.find(i=>i.id===id),p=activeProducts.find(x=>x.id===id);
-  if(it&&p)Analytics.remove(p,it.qty);
-  cart=cart.filter(i=>i.id!==id);saveCart();
-}
-function clearCart(){cart.forEach(i=>{const p=activeProducts.find(x=>x.id===i.id);if(p)Analytics.remove(p,i.qty)});cart=[];saveCart();toast("Корзина очищена")}
-function saveCart(){try{localStorage.setItem("agenyz_cart",JSON.stringify(cart))}catch(e){}renderCart()}
-function cartTotal(){return cart.reduce((s,i)=>s+i.price*i.qty,0)}
-function renderCart(){
-  const count=cart.reduce((s,i)=>s+i.qty,0),badge=document.getElementById("cartCount");
-  badge.textContent=count;
-  if(prevCartCount>-1&&count>prevCartCount){badge.classList.remove("bump");void badge.offsetWidth;badge.classList.add("bump")}
-  prevCartCount=count;
-  document.getElementById("cartTotal").textContent=money(cartTotal());
-  const box=document.getElementById("cartItems");
-  if(!cart.length){box.innerHTML='<div class="empty-cart"><div style="font-size:2rem">🛒</div><p>Корзина пуста</p><p style="font-size:.85rem;margin-top:.4rem">Добавьте товары из каталога</p></div>';return}
-  box.innerHTML=cart.map(i=>'<div class="cart-item"><div><div class="cart-item-name">'+i.name+'</div><div class="cart-item-meta">'+i.qty+' × '+money(i.price)+' = '+money(i.qty*i.price)+'</div><div class="qty-controls"><button class="qty-btn" onclick="changeQty('+i.id+',-1)" aria-label="Уменьшить">−</button><span>'+i.qty+'</span><button class="qty-btn" onclick="changeQty('+i.id+',1)" aria-label="Увеличить">+</button></div></div><button class="remove-btn" onclick="removeFromCart('+i.id+')">Удалить</button></div>').join("");
-}
-function toggleCart(f){
-  const open=typeof f==="boolean"?f:!cartModal.classList.contains("open");
-  cartModal.classList.toggle("open",open);if(open)Analytics.cartOpen();lock();
-}
-function checkout(){
-  if(!cart.length){alert("Корзина пуста");return}
-  Analytics.checkout();
-  const lines=cart.map(i=>"▪️ "+i.name+" x"+i.qty+" — "+money(i.price*i.qty)).join("\n");
-  window.open("https://wa.me/"+WHATSAPP_PHONE+"?text="+encodeURIComponent("Здравствуйте! Хочу оформить заказ:\n\n"+lines+"\n\nИтого: "+money(cartTotal())+"\nДоставка: рассчитывается индивидуально"),"_blank","noopener");
-}
-
-let sdeb=null;
-searchInput.addEventListener("input",e=>{
-  const raw=e.target.value,t=raw.trim();
-  searchClear.classList.toggle("show",raw.length>0);
-  renderProducts(currentFiltered());
-  clearTimeout(sdeb);if(t.length>=2)sdeb=setTimeout(()=>Analytics.search(t),700);
-});
-searchClear.addEventListener("click",()=>{searchInput.value="";searchClear.classList.remove("show");applyView();searchInput.focus()});
-sortSelect.addEventListener("change",e=>{sortMode=e.target.value;applyView();Analytics.filter(filterTag,sortMode)});
-chipsBox.addEventListener("click",e=>{
-  const b=e.target.closest(".chip");if(!b)return;
-  filterTag=b.dataset.tag;applyView();Analytics.filter(filterTag,sortMode);
-  b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
-});
-grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c||e.target.closest("button"))return;openProduct(Number(c.dataset.id))});
-grid.addEventListener("keydown",e=>{const c=e.target.closest(".card");if(!c)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openProduct(Number(c.dataset.id))}});
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){
-    if(syncModal.classList.contains("open"))closeSync();
-    else if(productModal.classList.contains("open"))closeProduct();
-    else if(cartModal.classList.contains("open"))toggleCart(false);
-    return;
-  }
-  if(productModal.classList.contains("open")){if(e.key==="ArrowLeft")stepProduct(-1);if(e.key==="ArrowRight")stepProduct(1);return}
-  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();searchInput.focus()}
-});
-window.addEventListener("scroll",()=>{document.getElementById("siteHeader").classList.toggle("scrolled",window.scrollY>8)},{passive:true});
-
-(function(){
-  let saved=null;try{saved=localStorage.getItem(ANALYTICS_CONFIG.CONSENT_KEY)}catch(e){}
-  const bar=document.getElementById("consentBar");
-  if(saved==="yes"){Analytics.start();return}
-  if(saved==="no")return;
-  bar.hidden=false;
-  document.getElementById("consentYes").addEventListener("click",()=>{try{localStorage.setItem(ANALYTICS_CONFIG.CONSENT_KEY,"yes")}catch(e){}bar.hidden=true;Analytics.start()});
-  document.getElementById("consentNo").addEventListener("click",()=>{try{localStorage.setItem(ANALYTICS_CONFIG.CONSENT_KEY,"no")}catch(e){}bar.hidden=true});
-})();
-
-sortSelect.value=sortMode;
-renderChips();
-renderProducts(currentFiltered());
-renderCart();
-Sync.paint();
-Sync.refresh(false);
-</script>
 </body>
 </html>
