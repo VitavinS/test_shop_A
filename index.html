@@ -13,7 +13,7 @@
     min-height: 100vh;
     background: #1a1a1a;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    padding: 40px 20px;
+    padding: 30px 20px;
   }
   .page {
     width: 900px;
@@ -46,12 +46,93 @@
     100% { transform: translateY(1800px) rotate(360deg); opacity: 0; }
   }
   
-  /* БАННЕР */
+  /* УЗКИЙ БАННЕР С КАТАЛОГОМ */
+  .catalog-banner {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(90deg, #0a2e1f 0%, #2d6a4f 50%, #0a2e1f 100%);
+    border-bottom: 2px solid #d4af37;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .catalog-cover {
+    width: 90px;
+    height: 120px;
+    background: linear-gradient(135deg, #1a4a35 0%, #0a2e1f 100%);
+    border: 2px solid #d4af37;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+  }
+  .catalog-cover-logo {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #d4af37;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .catalog-cover-title {
+    font-size: 9px;
+    color: #f5e6c8;
+    text-align: center;
+    line-height: 1.3;
+    letter-spacing: 1px;
+  }
+  .catalog-cover-year {
+    font-size: 16px;
+    color: #d4af37;
+    font-weight: bold;
+    margin-top: 6px;
+  }
+  .catalog-info {
+    flex: 1;
+    padding: 0 25px;
+  }
+  .catalog-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #d4af37;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .catalog-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #f5e6c8;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .catalog-desc {
+    font-size: 13px;
+    color: #c9b896;
+    font-style: italic;
+  }
+  .catalog-cta {
+    flex-shrink: 0;
+    padding: 12px 22px;
+    border: 2px solid #d4af37;
+    border-radius: 30px;
+    color: #d4af37;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(212, 175, 55, 0.1);
+  }
+  
+  /* ОСНОВНОЙ БАННЕР */
   .banner {
     position: relative;
     z-index: 2;
     text-align: center;
-    padding: 60px 50px 50px;
+    padding: 50px 50px 40px;
     background: linear-gradient(180deg, rgba(212, 175, 55, 0.15) 0%, transparent 100%);
     border-bottom: 2px solid rgba(212, 175, 55, 0.4);
   }
@@ -185,7 +266,22 @@
   <div class="snowflake" style="left: 72%; animation-delay: 9s;">❄</div>
   <div class="snowflake" style="left: 88%; animation-delay: 5s;">❄</div>
   
-  <!-- БАННЕР -->
+  <!-- УЗКИЙ БАННЕР С КАТАЛОГОМ -->
+  <div class="catalog-banner">
+    <div class="catalog-cover">
+      <div class="catalog-cover-logo">A G E N Y Z</div>
+      <div class="catalog-cover-title">КАТАЛОГ<br>ПРОДУКЦИИ</div>
+      <div class="catalog-cover-year">2026</div>
+    </div>
+    <div class="catalog-info">
+      <div class="catalog-label">Официальный каталог</div>
+      <div class="catalog-title">Полная линейка продуктов Agenyz</div>
+      <div class="catalog-desc">Составы, программы, наборы — всё в одном месте</div>
+    </div>
+    <div class="catalog-cta">Заказать</div>
+  </div>
+  
+  <!-- ОСНОВНОЙ БАННЕР -->
   <div class="banner">
     <div class="brand">A G E N Y Z</div>
     <div class="banner-title">НОВОГОДНЕЕ<br>ПРЕДЛОЖЕНИЕ</div>
@@ -245,7 +341,7 @@
   <!-- ФУТЕР -->
   <div class="footer">
     <div class="ornament">✦ ✦ ✦</div>
-    
+
   </div>
 </div>
 </body>
